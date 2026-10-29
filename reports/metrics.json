@@ -1,0 +1,68 @@
+{
+  "rows_used": 96470,
+  "train_rows": 77176,
+  "test_rows": 19294,
+  "late_rate": 0.08112366538820359,
+  "threshold": 0.4,
+  "precision": 0.11224489795918367,
+  "recall": 0.8223642172523962,
+  "f1": 0.19752896938070755,
+  "roc_auc": 0.7130198586204766,
+  "pr_auc": 0.22172715126647183,
+  "confusion_matrix": [
+    [
+      7550,
+      10179
+    ],
+    [
+      278,
+      1287
+    ]
+  ],
+  "classification_report": {
+    "0": {
+      "precision": 0.9644864588656106,
+      "recall": 0.4258559422415252,
+      "f1-score": 0.5908361701295144,
+      "support": 17729.0
+    },
+    "1": {
+      "precision": 0.11224489795918367,
+      "recall": 0.8223642172523962,
+      "f1-score": 0.19752896938070755,
+      "support": 1565.0
+    },
+    "accuracy": 0.4580180366953457,
+    "macro avg": {
+      "precision": 0.5383656784123971,
+      "recall": 0.6241100797469606,
+      "f1-score": 0.39418256975511096,
+      "support": 19294.0
+    },
+    "weighted avg": {
+      "precision": 0.895358333913887,
+      "recall": 0.4580180366953457,
+      "f1-score": 0.5589337253709427,
+      "support": 19294.0
+    }
+  },
+  "feature_columns": [
+    "item_count",
+    "order_price",
+    "freight_value",
+    "seller_count",
+    "payment_value",
+    "payment_installments",
+    "purchase_month",
+    "purchase_dayofweek",
+    "purchase_hour",
+    "purchase_is_weekend",
+    "customer_state",
+    "customer_city",
+    "seller_state",
+    "seller_city",
+    "product_category_name",
+    "payment_type"
+  ],
+  "note": "Prototype metrics on a random holdout split; not a production guarantee."
+}

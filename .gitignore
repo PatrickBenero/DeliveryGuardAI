@@ -1,0 +1,34 @@
+# Python bytecode & cache
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Virtual environment
+.venv/
+venv/
+ENV/
+env/
+
+# Testing & Coverage
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Editor & OS files
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# Heavy raw datasets and archives (not needed at runtime)
+data/raw/
+archive/
+
+# CRITICAL FOR INFERENCE: Ensure pre-trained model and evaluation reports are NOT ignored
+!models/
+!models/deliveryguard_model.joblib
+!reports/
+!reports/*.json

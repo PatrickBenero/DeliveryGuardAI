@@ -1,0 +1,602 @@
+{
+  "generated_at": "2026-10-29T19:21:57",
+  "baseline_file_left_unchanged": "C:\\Users\\user\\Desktop\\DeliveryGuardAI\\reports\\metrics.json",
+  "model_file_left_unchanged": "C:\\Users\\user\\Desktop\\DeliveryGuardAI\\models\\deliveryguard_model.joblib",
+  "random_split_existing_model": {
+    "description": "Existing saved model scored on the original random stratified holdout. City grouping was fit on all rows before the split (same as training). This grid is a diagnostic; the test set is not used to change the saved threshold.",
+    "split": "random_stratified_80_20",
+    "rows_used": 96470,
+    "train_rows": 77176,
+    "test_rows": 19294,
+    "feature_columns": [
+      "item_count",
+      "order_price",
+      "freight_value",
+      "seller_count",
+      "payment_value",
+      "payment_installments",
+      "purchase_month",
+      "purchase_dayofweek",
+      "purchase_hour",
+      "purchase_is_weekend",
+      "customer_state",
+      "customer_city",
+      "seller_state",
+      "seller_city",
+      "product_category_name",
+      "payment_type"
+    ],
+    "saved_threshold": 0.4,
+    "roc_auc": 0.7130198586204766,
+    "pr_auc": 0.22172715126647183,
+    "late_rate": 0.08111329947133825,
+    "n_rows": 19294,
+    "thresholds": [
+      {
+        "threshold": 0.2,
+        "precision": 0.08129025555786412,
+        "recall": 1.0,
+        "f1": 0.15035788057837343,
+        "predicted_positive_rate": 0.9978231574582772,
+        "confusion_matrix": [
+          [
+            42,
+            17687
+          ],
+          [
+            0,
+            1565
+          ]
+        ]
+      },
+      {
+        "threshold": 0.25,
+        "precision": 0.08220401302657843,
+        "recall": 1.0,
+        "f1": 0.15191962335582196,
+        "predicted_positive_rate": 0.9867316264123561,
+        "confusion_matrix": [
+          [
+            256,
+            17473
+          ],
+          [
+            0,
+            1565
+          ]
+        ]
+      },
+      {
+        "threshold": 0.3,
+        "precision": 0.08435181143605412,
+        "recall": 0.9878594249201278,
+        "f1": 0.1554315588397929,
+        "predicted_positive_rate": 0.9499326215403753,
+        "confusion_matrix": [
+          [
+            947,
+            16782
+          ],
+          [
+            19,
+            1546
+          ]
+        ]
+      },
+      {
+        "threshold": 0.35,
+        "precision": 0.09220389805097451,
+        "recall": 0.9431309904153354,
+        "f1": 0.1679849769532806,
+        "predicted_positive_rate": 0.829687985902353,
+        "confusion_matrix": [
+          [
+            3197,
+            14532
+          ],
+          [
+            89,
+            1476
+          ]
+        ]
+      },
+      {
+        "threshold": 0.4,
+        "precision": 0.11224489795918367,
+        "recall": 0.8223642172523962,
+        "f1": 0.19752896938070755,
+        "predicted_positive_rate": 0.5942780138903286,
+        "confusion_matrix": [
+          [
+            7550,
+            10179
+          ],
+          [
+            278,
+            1287
+          ]
+        ]
+      },
+      {
+        "threshold": 0.45,
+        "precision": 0.1387267544455002,
+        "recall": 0.6530351437699681,
+        "f1": 0.22884012539184953,
+        "predicted_positive_rate": 0.38182854773504715,
+        "confusion_matrix": [
+          [
+            11384,
+            6345
+          ],
+          [
+            543,
+            1022
+          ]
+        ]
+      },
+      {
+        "threshold": 0.5,
+        "precision": 0.1817314571905557,
+        "recall": 0.48690095846645365,
+        "f1": 0.26467523445640845,
+        "predicted_positive_rate": 0.2173214470819944,
+        "confusion_matrix": [
+          [
+            14298,
+            3431
+          ],
+          [
+            803,
+            762
+          ]
+        ]
+      },
+      {
+        "threshold": 0.55,
+        "precision": 0.23576890399320305,
+        "recall": 0.3546325878594249,
+        "f1": 0.28323551926511864,
+        "predicted_positive_rate": 0.12200684150513112,
+        "confusion_matrix": [
+          [
+            15930,
+            1799
+          ],
+          [
+            1010,
+            555
+          ]
+        ]
+      },
+      {
+        "threshold": 0.6,
+        "precision": 0.289532293986637,
+        "recall": 0.24920127795527156,
+        "f1": 0.26785714285714285,
+        "predicted_positive_rate": 0.0698144500881103,
+        "confusion_matrix": [
+          [
+            16772,
+            957
+          ],
+          [
+            1175,
+            390
+          ]
+        ]
+      },
+      {
+        "threshold": 0.65,
+        "precision": 0.3886861313868613,
+        "recall": 0.13610223642172525,
+        "f1": 0.2016090866067203,
+        "predicted_positive_rate": 0.028402612211050067,
+        "confusion_matrix": [
+          [
+            17394,
+            335
+          ],
+          [
+            1352,
+            213
+          ]
+        ]
+      },
+      {
+        "threshold": 0.7,
+        "precision": 0.477124183006536,
+        "recall": 0.04664536741214057,
+        "f1": 0.08498253783469151,
+        "predicted_positive_rate": 0.007929926401990256,
+        "confusion_matrix": [
+          [
+            17649,
+            80
+          ],
+          [
+            1492,
+            73
+          ]
+        ]
+      },
+      {
+        "threshold": 0.75,
+        "precision": 0.6,
+        "recall": 0.0019169329073482429,
+        "f1": 0.003821656050955414,
+        "predicted_positive_rate": 0.0002591479216336685,
+        "confusion_matrix": [
+          [
+            17727,
+            2
+          ],
+          [
+            1562,
+            3
+          ]
+        ]
+      },
+      {
+        "threshold": 0.8,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "predicted_positive_rate": 0.0,
+        "confusion_matrix": [
+          [
+            17729,
+            0
+          ],
+          [
+            1565,
+            0
+          ]
+        ]
+      }
+    ],
+    "at_saved_threshold": {
+      "threshold": 0.4,
+      "precision": 0.11224489795918367,
+      "recall": 0.8223642172523962,
+      "f1": 0.19752896938070755,
+      "predicted_positive_rate": 0.5942780138903286,
+      "confusion_matrix": [
+        [
+          7550,
+          10179
+        ],
+        [
+          278,
+          1287
+        ]
+      ]
+    }
+  },
+  "chronological_split_new_model": {
+    "description": "New model trained on the earliest 70% of purchases. Threshold is chosen on the next 10% (validation) by maximum F1, ties broken by higher threshold. The latest 20% is used only for final evaluation. City grouping is fit on training rows only.",
+    "split": "chronological_70_10_20_by_purchase_time",
+    "rows_used": 96470,
+    "train_rows": 67529,
+    "val_rows": 9647,
+    "test_rows": 19294,
+    "train_time_min": "2016-09-15 12:16:38",
+    "train_time_max": "2018-04-15 20:12:35",
+    "val_time_min": "2018-04-15 20:17:11",
+    "val_time_max": "2018-05-26 18:16:57",
+    "test_time_min": "2018-05-26 18:18:03",
+    "test_time_max": "2018-08-29 15:00:37",
+    "train_late_rate": 0.09027232744450532,
+    "val_late_rate": 0.07349435057530838,
+    "test_late_rate": 0.05291800559759511,
+    "threshold_selection": {
+      "rule": "max F1 on validation; ties -> higher threshold",
+      "chosen_threshold": 0.45,
+      "validation_grid": [
+        {
+          "threshold": 0.2,
+          "precision": 0.07366233766233767,
+          "recall": 1.0,
+          "f1": 0.13721695374491968,
+          "predicted_positive_rate": 0.9977194982896237,
+          "confusion_matrix": [
+            [
+              22,
+              8916
+            ],
+            [
+              0,
+              709
+            ]
+          ]
+        },
+        {
+          "threshold": 0.25,
+          "precision": 0.07504569401139663,
+          "recall": 0.9844851904090268,
+          "f1": 0.13946053946053946,
+          "predicted_positive_rate": 0.9641339276459003,
+          "confusion_matrix": [
+            [
+              335,
+              8603
+            ],
+            [
+              11,
+              698
+            ]
+          ]
+        },
+        {
+          "threshold": 0.3,
+          "precision": 0.08115183246073299,
+          "recall": 0.918194640338505,
+          "f1": 0.14912381170541747,
+          "predicted_positive_rate": 0.8315538509381155,
+          "confusion_matrix": [
+            [
+              1567,
+              7371
+            ],
+            [
+              58,
+              651
+            ]
+          ]
+        },
+        {
+          "threshold": 0.35,
+          "precision": 0.0915032679738562,
+          "recall": 0.7306064880112835,
+          "f1": 0.16263736263736264,
+          "predicted_positive_rate": 0.586814553747279,
+          "confusion_matrix": [
+            [
+              3795,
+              5143
+            ],
+            [
+              191,
+              518
+            ]
+          ]
+        },
+        {
+          "threshold": 0.4,
+          "precision": 0.10708067324434127,
+          "recall": 0.5204513399153737,
+          "f1": 0.1776173285198556,
+          "predicted_positive_rate": 0.3572094951798487,
+          "confusion_matrix": [
+            [
+              5861,
+              3077
+            ],
+            [
+              340,
+              369
+            ]
+          ]
+        },
+        {
+          "threshold": 0.45,
+          "precision": 0.12418300653594772,
+          "recall": 0.4019746121297602,
+          "f1": 0.18974700399467376,
+          "predicted_positive_rate": 0.23789779205970768,
+          "confusion_matrix": [
+            [
+              6928,
+              2010
+            ],
+            [
+              424,
+              285
+            ]
+          ]
+        },
+        {
+          "threshold": 0.5,
+          "precision": 0.13031674208144797,
+          "recall": 0.20310296191819463,
+          "f1": 0.1587651598676957,
+          "predicted_positive_rate": 0.11454338136208148,
+          "confusion_matrix": [
+            [
+              7977,
+              961
+            ],
+            [
+              565,
+              144
+            ]
+          ]
+        },
+        {
+          "threshold": 0.55,
+          "precision": 0.14470284237726097,
+          "recall": 0.07898448519040903,
+          "f1": 0.10218978102189781,
+          "predicted_positive_rate": 0.040116098268891884,
+          "confusion_matrix": [
+            [
+              8607,
+              331
+            ],
+            [
+              653,
+              56
+            ]
+          ]
+        },
+        {
+          "threshold": 0.6,
+          "precision": 0.22784810126582278,
+          "recall": 0.02538787023977433,
+          "f1": 0.04568527918781726,
+          "predicted_positive_rate": 0.008189074323623924,
+          "confusion_matrix": [
+            [
+              8877,
+              61
+            ],
+            [
+              691,
+              18
+            ]
+          ]
+        },
+        {
+          "threshold": 0.65,
+          "precision": 0.2,
+          "recall": 0.0028208744710860366,
+          "f1": 0.005563282336578581,
+          "predicted_positive_rate": 0.001036591686534674,
+          "confusion_matrix": [
+            [
+              8930,
+              8
+            ],
+            [
+              707,
+              2
+            ]
+          ]
+        },
+        {
+          "threshold": 0.7,
+          "precision": 0.3333333333333333,
+          "recall": 0.0014104372355430183,
+          "f1": 0.0028089887640449437,
+          "predicted_positive_rate": 0.0003109775059604022,
+          "confusion_matrix": [
+            [
+              8936,
+              2
+            ],
+            [
+              708,
+              1
+            ]
+          ]
+        },
+        {
+          "threshold": 0.75,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "predicted_positive_rate": 0.0,
+          "confusion_matrix": [
+            [
+              8938,
+              0
+            ],
+            [
+              709,
+              0
+            ]
+          ]
+        },
+        {
+          "threshold": 0.8,
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "predicted_positive_rate": 0.0,
+          "confusion_matrix": [
+            [
+              8938,
+              0
+            ],
+            [
+              709,
+              0
+            ]
+          ]
+        }
+      ],
+      "validation_at_chosen": {
+        "threshold": 0.45,
+        "precision": 0.12418300653594772,
+        "recall": 0.4019746121297602,
+        "f1": 0.18974700399467376,
+        "predicted_positive_rate": 0.23789779205970768,
+        "confusion_matrix": [
+          [
+            6928,
+            2010
+          ],
+          [
+            424,
+            285
+          ]
+        ]
+      }
+    },
+    "test_ranking": {
+      "roc_auc": 0.45407789241556923,
+      "pr_auc": 0.04919059926433987,
+      "late_rate": 0.05291800559759511,
+      "n_rows": 19294
+    },
+    "test_at_chosen_threshold": {
+      "threshold": 0.45,
+      "precision": 0.04391088038070517,
+      "recall": 0.19882468168462292,
+      "f1": 0.07193479801559177,
+      "predicted_positive_rate": 0.23960816834248988,
+      "confusion_matrix": [
+        [
+          13853,
+          4420
+        ],
+        [
+          818,
+          203
+        ]
+      ]
+    },
+    "test_at_saved_baseline_threshold_0.40": {
+      "threshold": 0.4,
+      "precision": 0.04164813991403587,
+      "recall": 0.2752203721841332,
+      "f1": 0.0723480947476828,
+      "predicted_positive_rate": 0.34969420545247226,
+      "confusion_matrix": [
+        [
+          11807,
+          6466
+        ],
+        [
+          740,
+          281
+        ]
+      ]
+    },
+    "note": "Chronological metrics are a separate experiment. They were not written to reports/metrics.json and did not replace models/deliveryguard_model.joblib."
+  },
+  "audit": {
+    "target_leakage_in_features": false,
+    "outcome_timestamps_used_as_features": false,
+    "city_grouping_leak_in_baseline": true,
+    "random_split_mixes_future_orders_into_training": true,
+    "training_only_on_delivered_orders": true,
+    "features_treated_as_order_time": [
+      "item_count",
+      "order_price",
+      "freight_value",
+      "seller_count",
+      "payment_value",
+      "payment_installments",
+      "purchase_month",
+      "purchase_dayofweek",
+      "purchase_hour",
+      "purchase_is_weekend",
+      "customer_state",
+      "customer_city",
+      "seller_state",
+      "seller_city",
+      "product_category_name",
+      "payment_type"
+    ]
+  }
+}
