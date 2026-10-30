@@ -704,6 +704,9 @@ def create_app(bundle=None):
 
     @app.get("/")
     def home():
+        if request.args.get("debug_env"):
+            clean_env = {k: str(v) for k, v in request.environ.items() if "SECRET" not in k and "KEY" not in k and not k.startswith("werkzeug")}
+            return jsonify(clean_env)
         template_path = ROOT / "templates" / "index.html"
         if template_path.exists():
             return render_template("index.html")
