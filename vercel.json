@@ -1,17 +1,11 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "functions": {
-    "api/index.py": {
-      "includeFiles": "models/**,reports/**,templates/**,static/**"
-    },
     "wsgi.py": {
       "includeFiles": "models/**,reports/**,templates/**,static/**"
+    },
+    "api/index.py": {
+      "includeFiles": "models/**,reports/**,templates/**,static/**"
     }
-  },
-  "rewrites": [
-    {
-      "source": "/(.*)",
-      "destination": "/api/index"
-    }
-  ]
+  }
 }
