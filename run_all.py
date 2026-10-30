@@ -534,6 +534,24 @@ def make_prediction(payload, bundle):
     }
 
 
+class VercelPathMiddleware:
+    """WSGI middleware ensuring clean routing regardless of Vercel serverless function rewrites."""
+    def __init__(self, wsgi_app):
+        self.wsgi_app = wsgi_app
+
+    def __call__(self, environ, start_response):
+        path = environ.get("PATH_INFO", "")
+        # If Vercel rewrote request to /api/index.py or /api/index, normalize back to root or sub-path
+        for prefix in ("/api/index.py", "/api/index"):
+            if path == prefix:
+                environ["PATH_INFO"] = "/"
+                break
+            elif path.startswith(prefix + "/"):
+                environ["PATH_INFO"] = path[len(prefix):]
+                break
+        return self.wsgi_app(environ, start_response)
+
+
 def create_app(bundle=None):
     if bundle is None:
         if not MODEL_PATH.exists():
@@ -673,6 +691,17 @@ def create_app(bundle=None):
             run_model_comparison()
         return jsonify(json.loads(eval_path.read_text(encoding="utf-8")))
 
+    @app.get("/favicon.ico")
+    def favicon():
+        return "", 204
+
+    @app.route("/api/index", methods=["GET", "POST"])
+    @app.route("/api/index.py", methods=["GET", "POST"])
+    def vercel_entrypoint_alias():
+        if request.method == "POST":
+            return predict()
+        return home()
+
     @app.get("/")
     def home():
         template_path = ROOT / "templates" / "index.html"
@@ -684,6 +713,8 @@ def create_app(bundle=None):
             "<form action='/api/predict'><button>Estimate delay risk</button></form></body></html>"
         )
 
+    # Wrap WSGI app with path normalization middleware for Vercel serverless runtime
+    app.wsgi_app = VercelPathMiddleware(app.wsgi_app)
     return app
 
 
