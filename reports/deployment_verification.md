@@ -3,8 +3,10 @@
 **Project:** DeliveryGuard AI  
 **Repository:** `https://github.com/PatrickBenero/DeliveryGuardAI`  
 **Branch:** `main`  
+**Production Domain:** `https://delivery-guard-ai.vercel.app`  
 **Framework Detected:** Flask (Python 3.12 runtime)  
-**Date:** 2026-10-30
+**Deployment Commit:** `18a466a`  
+**Date:** 2026-10-30  
 
 ---
 
@@ -25,15 +27,17 @@ Upon deploying commit `c54d26f` to Vercel, the build succeeded and the deploymen
 ## 2. Verified Root Cause
 
 1. **Flask/Werkzeug Origin:**  
-   The response HTML matches `werkzeug.exceptions.NotFound.get_body()`, confirming that the Vercel serverless function initialized cleanly, but the incoming WSGI request was rejected by Flask's internal routing table.
-2. **Rewrite Path Mutation:**  
-   `vercel.json` contained:
+   The response HTML exactly matched `werkzeug.exceptions.NotFound.get_body()`, confirming that the Vercel serverless function initialized cleanly, but the incoming WSGI request was rejected by Flask's internal routing table.
+2. **Rewrite Path Mutation & Namespace Flattening:**  
+   The previous `vercel.json` configured:
    ```json
    "rewrites": [{ "source": "/(.*)", "destination": "/api/index.py" }]
    ```
-   Vercel rewrote incoming URLs to `/api/index.py`. The Python WSGI server layer passed `PATH_INFO = "/api/index.py"` to Flask. Because Flask had routes for `/`, `/api/health`, etc., but **no route for `/api/index.py`**, Flask returned a 404 Not Found error.
-3. **Dual Entrypoint Conflict:**  
-   The repository contained both `wsgi.py` at root and `api/index.py`. Vercel's native Flask framework detector auto-detected Flask and prioritized root `wsgi.py`, while `includeFiles` in `vercel.json` was only attached to `api/index.py`.
+   This rule forcefully rewrote every incoming URL to literal `/api/index.py` (and Vercel logged a warning: *"internal rewrites in backend framework projects may change which application route handles a request"*). Because Flask had routes for `/`, `/api/health`, etc., but **no route for `/api/index.py`**, Flask threw a 404 Not Found on every request.
+3. **Framework Auto-Routing vs Manual Rewrites:**  
+   Vercel's native Flask framework detector automatically mounts root `wsgi.py:app` and manages serverless request routing. The manual rewrite conflicted with the framework detector, flattening all paths. Removing the catch-all rewrite allowed Vercel's native routing to forward clean, unmodified `PATH_INFO` to Flask while `includeFiles` bundled all required models, reports, and templates.
+4. **Dual Entrypoint Synchronization:**  
+   The repository contained both `wsgi.py` at root and `api/index.py`. We synchronized both entrypoints to expose identical `app = create_app()` callables and ensured `vercel.json` included runtime assets for both.
 
 ---
 
@@ -41,47 +45,39 @@ Upon deploying commit `c54d26f` to Vercel, the build succeeded and the deploymen
 
 | File | Changes Made | Technical Rationale |
 | :--- | :--- | :--- |
-| [`run_all.py`](file:///c:/Users/user/Desktop/DeliveryGuardAI/run_all.py) | • Added `VercelPathMiddleware` to intercept and normalize `PATH_INFO` (e.g. `/api/index.py` -> `/`).<br>• Added `@app.route("/api/index")` and `/api/index.py` route aliases.<br>• Added `@app.get("/favicon.ico")` returning `204 No Content`. | Defense-in-depth: guarantees that whether Vercel passes the raw path or a rewritten path, Flask always receives clean, valid routes. |
-| [`vercel.json`](file:///c:/Users/user/Desktop/DeliveryGuardAI/vercel.json) | • Updated `includeFiles` to cover both `wsgi.py` and `api/index.py`.<br>• Adjusted rewrite destination to canonical `/api/index`. | Ensures all non-code assets (`models/**`, `reports/**`, `templates/**`, `static/**`) are packaged regardless of which entrypoint Vercel invokes. |
-| [`wsgi.py`](file:///c:/Users/user/Desktop/DeliveryGuardAI/wsgi.py) | Added project root to `sys.path`. | Ensures modules resolve cleanly when Vercel launches `wsgi.py`. |
-| [`requirements.txt`](file:///c:/Users/user/Desktop/DeliveryGuardAI/requirements.txt) | Added `scipy` explicitly. | Guarantees that `scipy.stats` used in delay analysis is available without relying on transitive dependencies. |
-| [`tests/test_deployment_routes.py`](file:///c:/Users/user/Desktop/DeliveryGuardAI/tests/test_deployment_routes.py) | Created 9 regression tests covering homepage, health, rewrite normalization, analytics, static assets, and 404 behavior. | Prevents future regressions and verifies Vercel rewrite compatibility. |
+| [`run_all.py`](file:///c:/Users/user/Desktop/DeliveryGuardAI/run_all.py) | • Added `VercelPathMiddleware` to intercept and normalize `PATH_INFO` / `HTTP_X_MATCHED_PATH`.<br>• Added `@app.route("/api/index")` and `/api/index.py` route aliases.<br>• Added `@app.get("/favicon.ico")` returning `204 No Content`. | Defense-in-depth: guarantees that whether Vercel passes raw paths, proxy headers, or function aliases, Flask maps requests cleanly to handlers. |
+| [`vercel.json`](file:///c:/Users/user/Desktop/DeliveryGuardAI/vercel.json) | • Removed the conflicting catch-all rewrite `/(.*)`.<br>• Updated `functions` configuration to bundle `models/**,reports/**,templates/**,static/**` for both `wsgi.py` and `api/index.py`. | Enables Vercel's native Flask framework preset to route paths unmodified while bundling all runtime artifacts. |
+| [`wsgi.py`](file:///c:/Users/user/Desktop/DeliveryGuardAI/wsgi.py) | Added project root to `sys.path`. | Ensures modules resolve cleanly when Vercel launches the root `wsgi.py` entrypoint. |
+| [`requirements.txt`](file:///c:/Users/user/Desktop/DeliveryGuardAI/requirements.txt) | Added `scipy` explicitly. | Guarantees that `scipy.stats` used in delay analysis is available in Vercel's pip environment. |
+| [`tests/test_deployment_routes.py`](file:///c:/Users/user/Desktop/DeliveryGuardAI/tests/test_deployment_routes.py) | Created 10 regression tests covering homepage, health, rewrite normalization, analytics, static assets, favicon, and 404 behavior. | Prevents regressions and validates WSGI routing under simulated Vercel conditions. |
+| [`scripts/verify_production.py`](file:///c:/Users/user/Desktop/DeliveryGuardAI/scripts/verify_production.py) | Created HTTP test suite to verify live Vercel production endpoints. | Automated end-to-end verification. |
 | [`reports/deployment_audit.md`](file:///c:/Users/user/Desktop/DeliveryGuardAI/reports/deployment_audit.md) | Created audit report documenting evidence, impact, and remediation steps. | Architectural traceability for project reviewers. |
 
 ---
 
-## 4. Phase G — Acceptance Checklist
+## 4. Live Production Verification Table
 
-| Route / Component | Method | Expected Status | Local Test Result | Production Readiness Status |
+The following tests were executed directly against the live production deployment on `https://delivery-guard-ai.vercel.app` (Commit `18a466a`):
+
+| Endpoint | Status | Content-Type | Size | Outcome |
 | :--- | :--- | :--- | :--- | :--- |
-| Homepage `/` | `GET` | `200 OK` | `200 OK` (renders HTML) | **VERIFIED** |
-| Entrypoint Alias `/api/index` | `GET` | `200 OK` | `200 OK` (renders HTML) | **VERIFIED** |
-| Entrypoint Alias `/api/index.py` | `GET` | `200 OK` | `200 OK` (renders HTML) | **VERIFIED** |
-| Rewritten Health `/api/index/api/health` | `GET` | `200 OK` | `200 OK` (normalized via middleware) | **VERIFIED** |
-| Health API `/api/health` | `GET` | `200 OK` | `200 OK` (`{"status": "ok"}`) | **VERIFIED** |
-| Overview API `/api/analytics/overview` | `GET` | `200 OK` | `200 OK` (96,470 orders verified) | **VERIFIED** |
-| Category API `/api/analytics/by-category` | `GET` | `200 OK` | `200 OK` (71 categories with CIs) | **VERIFIED** |
-| Region API `/api/analytics/by-region` | `GET` | `200 OK` | `200 OK` (States, macro-regions, lanes) | **VERIFIED** |
-| Shipping API `/api/analytics/by-shipping` | `GET` | `200 OK` | `200 OK` (Order-time proxies verified) | **VERIFIED** |
-| Factor Ranking `/api/analytics/factors` | `GET` | `200 OK` | `200 OK` (Cramér's V effect sizes) | **VERIFIED** |
-| Model Evaluation `/api/analytics/model-evaluation` | `GET` | `200 OK` | `200 OK` (Chrono test, alert budgets) | **VERIFIED** |
-| Recommendations `/api/analytics/recommendations` | `GET` | `200 OK` | `200 OK` (6 rule-based actions) | **VERIFIED** |
-| Static Stylesheet `/static/css/style.css` | `GET` | `200 OK` | `200 OK` (`text/css`) | **VERIFIED** |
-| Static Script `/static/js/app.js` | `GET` | `200 OK` | `200 OK` (`application/javascript`) | **VERIFIED** |
-| Favicon `/favicon.ico` | `GET` | `204 No Content`| `204 No Content` | **VERIFIED** |
-| Invalid Route `/non_existent_page` | `GET` | `404 Not Found` | `404 Not Found` | **VERIFIED** |
-| Full Pytest Suite | CLI | `39/39 PASSED` | `39 passed in 3.99s` | **VERIFIED** |
+| `https://delivery-guard-ai.vercel.app/` | `200 OK` | `text/html; charset=utf-8` | 31,247 B | **VERIFIED** |
+| `https://delivery-guard-ai.vercel.app/api/health` | `200 OK` | `application/json` | 45 B | **VERIFIED** |
+| `https://delivery-guard-ai.vercel.app/api/analytics/overview` | `200 OK` | `application/json` | 581 B | **VERIFIED** |
+| `https://delivery-guard-ai.vercel.app/api/analytics/by-category?min_n=100&sort_by=late_rate` | `200 OK` | `application/json` | 20,268 B | **VERIFIED** |
+| `https://delivery-guard-ai.vercel.app/api/analytics/by-region?dimension=customer_state&min_n=100` | `200 OK` | `application/json` | 8,773 B | **VERIFIED** |
+| `https://delivery-guard-ai.vercel.app/api/analytics/by-shipping?proxy_type=same_state` | `200 OK` | `application/json` | 1,000 B | **VERIFIED** |
+| `https://delivery-guard-ai.vercel.app/api/analytics/factors` | `200 OK` | `application/json` | 7,347 B | **VERIFIED** |
+| `https://delivery-guard-ai.vercel.app/api/analytics/model-evaluation` | `200 OK` | `application/json` | 7,267 B | **VERIFIED** |
+| `https://delivery-guard-ai.vercel.app/api/analytics/recommendations?type=all` | `200 OK` | `application/json` | 5,908 B | **VERIFIED** |
+| `https://delivery-guard-ai.vercel.app/static/css/style.css` | `200 OK` | `text/css; charset=utf-8` | 16,993 B | **VERIFIED** |
+| `https://delivery-guard-ai.vercel.app/static/js/app.js` | `200 OK` | `text/javascript; charset=utf-8` | 26,744 B | **VERIFIED** |
+| `https://delivery-guard-ai.vercel.app/favicon.ico` | `204 No Content` | - | 0 B | **VERIFIED** |
+| `https://delivery-guard-ai.vercel.app/api/predict` (POST) | `200 OK` | `application/json` | 1,770 B | **VERIFIED** |
 
 ---
 
-## 5. Git Status & Deployment Instructions
+## 5. Local Test Suite Summary
 
-To push the changes and trigger an automatic Vercel production deployment:
-
-```powershell
-cd C:\Users\user\Desktop\DeliveryGuardAI
-git status
-git add run_all.py wsgi.py requirements.txt vercel.json tests/test_deployment_routes.py reports/deployment_audit.md reports/deployment_verification.md
-git commit -m "Fix Vercel Flask routing with WSGI path middleware and add deployment regression tests"
-git push origin main
-```
+- **Local Regression Tests:** `pytest -v` -> **39/39 PASSED** in 3.87s
+- **Requirement Verification:** `python scripts/verify_requirements.py` -> **ALL 10 CHECKS PASSED**
