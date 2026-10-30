@@ -1,0 +1,5 @@
+group_key,display_name,n_orders,late_orders,on_time_orders,late_rate,ci_lower,ci_upper,relative_risk,p_value_raw,p_value_adjusted,is_statistically_significant,is_consistently_elevated,status,sample_note
+> 50% (Freight exceeds half price),> 50% (Freight exceeds half price),15271,1283,13988,0.084,0.0797,0.0885,1.036,0.1583916966034999,0.316783,False,False,sufficient_sample,Sufficient sample
+30% - 50% (High freight share),30% - 50% (High freight share),18610,1539,17071,0.0827,0.0788,0.0867,1.019,0.38958672245751647,0.519449,False,False,sufficient_sample,Sufficient sample
+< 15% (Low freight share),< 15% (Low freight share),29115,2381,26734,0.0818,0.0787,0.085,1.008,0.6330627908528954,0.633063,False,False,sufficient_sample,Sufficient sample
+15% - 30% (Moderate),15% - 30% (Moderate),33474,2623,30851,0.0784,0.0755,0.0813,0.966,0.022609252607193528,0.090437,False,False,sufficient_sample,Sufficient sample

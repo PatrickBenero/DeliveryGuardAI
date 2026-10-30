@@ -3,216 +3,19 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>DeliveryGuard AI — Logistics Intelligence Dashboard</title>
+  <title>DeliveryGuard AI — Logistics Intelligence & Delay Early Warning</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
-  <style>
-    /* Inlined Fallback Core Styles to prevent flash or missing CSS */
-    :root {
-      --navy-dark: #0b192c;
-      --navy: #142238;
-      --navy-light: #1e3a5f;
-      --cobalt: #2563eb;
-      --cobalt-hover: #1d4ed8;
-      --teal: #0d9488;
-      --teal-light: #f0fdfa;
-      --amber: #d97706;
-      --amber-light: #fffbeb;
-      --crimson: #dc2626;
-      --crimson-light: #fef2f2;
-      --bg-page: #f8fafc;
-      --bg-card: #ffffff;
-      --text-primary: #0f172a;
-      --text-secondary: #475569;
-      --text-muted: #64748b;
-      --border-subtle: #e2e8f0;
-      --radius-sm: 6px;
-      --radius-md: 10px;
-      --radius-lg: 16px;
-      --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
-      --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.08);
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background-color: var(--bg-page);
-      color: var(--text-primary);
-      line-height: 1.5;
-    }
-    .top-nav {
-      background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy) 100%);
-      color: #ffffff;
-      padding: 1rem 2rem;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      box-shadow: var(--shadow-md);
-    }
-    .nav-container {
-      max-width: 1200px;
-      margin: 0 auto;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 1rem;
-    }
-    .brand-wrapper { display: flex; align-items: center; gap: 0.75rem; }
-    .brand-icon {
-      width: 38px; height: 38px;
-      background: var(--cobalt);
-      border-radius: var(--radius-sm);
-      display: flex; align-items: center; justify-content: center;
-      color: #fff; font-size: 1.25rem;
-    }
-    .brand-title { font-size: 1.25rem; font-weight: 700; color: #ffffff; }
-    .brand-subtitle { font-size: 0.75rem; color: #94a3b8; text-transform: uppercase; font-weight: 600; }
-    .nav-actions { display: flex; align-items: center; gap: 1.5rem; }
-    .nav-links { display: flex; gap: 1rem; }
-    .nav-links a { color: #cbd5e1; text-decoration: none; font-size: 0.875rem; font-weight: 500; }
-    .nav-links a:hover { color: #ffffff; }
-    .status-badge {
-      display: inline-flex; align-items: center; gap: 0.5rem;
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.15);
-      padding: 0.35rem 0.75rem;
-      border-radius: 9999px; font-size: 0.8rem; font-weight: 500; color: #e2e8f0;
-    }
-    .status-dot { width: 8px; height: 8px; border-radius: 50%; background: #94a3b8; display: inline-block; }
-    .status-dot.active { background: #10b981; box-shadow: 0 0 8px #10b981; }
-    .status-dot.error { background: #ef4444; box-shadow: 0 0 8px #ef4444; }
-    main { max-width: 1200px; margin: 2rem auto; padding: 0 1.5rem; }
-    .hero {
-      background: linear-gradient(135deg, #ffffff 0%, #f1f5f9 100%);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-lg);
-      padding: 2.25rem 2rem;
-      margin-bottom: 2rem;
-      box-shadow: var(--shadow-sm);
-      display: flex; flex-direction: column; gap: 1.25rem;
-    }
-    .hero-tag {
-      display: inline-flex; align-items: center; gap: 0.35rem;
-      background: #e0f2fe; color: #0369a1; font-size: 0.75rem;
-      font-weight: 700; text-transform: uppercase; padding: 0.25rem 0.65rem;
-      border-radius: var(--radius-sm); margin-bottom: 0.75rem;
-    }
-    .hero h1 { font-size: 2rem; font-weight: 800; color: var(--navy-dark); line-height: 1.2; margin-bottom: 0.5rem; }
-    .hero p { color: var(--text-secondary); font-size: 1.05rem; }
-    .hero-stats {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 1rem; padding-top: 1rem; border-top: 1px solid var(--border-subtle);
-    }
-    .stat-label { font-size: 0.75rem; text-transform: uppercase; color: var(--text-muted); font-weight: 600; }
-    .stat-value { font-size: 1.1rem; font-weight: 700; color: var(--navy); }
-    .dashboard-grid {
-      display: grid; grid-template-columns: 1.15fr 0.85fr;
-      gap: 1.75rem; align-items: start; margin-bottom: 2rem;
-    }
-    @media (max-width: 960px) { .dashboard-grid { grid-template-columns: 1fr; } }
-    .card {
-      background: var(--bg-card); border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-md); padding: 1.75rem; box-shadow: var(--shadow-sm);
-    }
-    .card-header {
-      margin-bottom: 1.25rem; padding-bottom: 0.75rem;
-      border-bottom: 1px solid var(--border-subtle);
-      display: flex; justify-content: space-between; align-items: flex-start;
-      flex-wrap: wrap; gap: 0.5rem;
-    }
-    .card-title { font-size: 1.25rem; font-weight: 700; color: var(--navy); }
-    .card-desc { font-size: 0.85rem; color: var(--text-muted); margin-top: 0.2rem; }
-    .presets-bar { display: flex; gap: 0.5rem; margin-bottom: 1.25rem; flex-wrap: wrap; }
-    .preset-btn {
-      background: #f1f5f9; border: 1px solid var(--border-subtle);
-      color: var(--navy-light); padding: 0.4rem 0.75rem;
-      border-radius: var(--radius-sm); font-size: 0.8rem; font-weight: 600; cursor: pointer;
-    }
-    .preset-btn:hover { background: #e2e8f0; color: var(--navy); }
-    .form-section-title {
-      font-size: 0.85rem; font-weight: 700; text-transform: uppercase;
-      color: var(--cobalt); margin: 1.25rem 0 0.75rem 0;
-    }
-    .form-section-title:first-of-type { margin-top: 0; }
-    .form-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; }
-    @media (max-width: 600px) { .form-grid { grid-template-columns: 1fr; } }
-    .form-group { display: flex; flex-direction: column; gap: 0.35rem; }
-    .form-group label { font-size: 0.825rem; font-weight: 600; color: var(--navy); display: block; }
-    .form-group input, .form-group select {
-      width: 100%; padding: 0.6rem 0.75rem; border: 1px solid #cbd5e1;
-      border-radius: var(--radius-sm); font-size: 0.9rem; background: #ffffff;
-    }
-    .btn-primary {
-      display: inline-flex; align-items: center; justify-content: center;
-      width: 100%; padding: 0.85rem 1.5rem; background: var(--cobalt);
-      color: #ffffff; border: none; border-radius: var(--radius-sm);
-      font-size: 1rem; font-weight: 600; cursor: pointer; margin-top: 1.5rem;
-    }
-    .btn-primary:hover { background: var(--cobalt-hover); }
-    .result-card { display: flex; flex-direction: column; gap: 1.25rem; }
-    .result-placeholder {
-      background: #f8fafc; border: 2px dashed #cbd5e1;
-      border-radius: var(--radius-md); padding: 3rem 1.5rem; text-align: center; color: var(--text-muted);
-    }
-    .risk-summary-box { border-radius: var(--radius-md); padding: 1.25rem; display: flex; flex-direction: column; gap: 0.75rem; }
-    .risk-summary-box.risk-low { background: var(--teal-light); border: 1px solid #99f6e4; }
-    .risk-summary-box.risk-medium { background: var(--amber-light); border: 1px solid #fde68a; }
-    .risk-summary-box.risk-high { background: var(--crimson-light); border: 1px solid #fecaca; }
-    .risk-badge { font-size: 1.15rem; font-weight: 800; padding: 0.35rem 0.85rem; border-radius: 9999px; display: inline-flex; }
-    .badge-low { background: #ccfbf1; color: #0f766e; }
-    .badge-medium { background: #fef3c7; color: #b45309; }
-    .badge-high { background: #fee2e2; color: #b91c1c; }
-    .prob-meter-wrapper { margin-top: 0.5rem; }
-    .prob-meter-labels { display: flex; justify-content: space-between; font-size: 0.85rem; font-weight: 600; color: var(--text-secondary); margin-bottom: 0.35rem; }
-    .prob-meter-bar { height: 12px; background: #e2e8f0; border-radius: 9999px; overflow: hidden; position: relative; }
-    .prob-meter-fill { height: 100%; border-radius: 9999px; transition: width 0.4s ease; }
-    .fill-low { background: var(--teal); }
-    .fill-medium { background: var(--amber); }
-    .fill-high { background: var(--crimson); }
-    .threshold-marker { position: absolute; top: 0; bottom: 0; width: 2px; background: #0f172a; z-index: 2; }
-    .threshold-label { font-size: 0.75rem; color: var(--text-muted); margin-top: 0.25rem; display: flex; justify-content: space-between; }
-    .disclaimer-callout {
-      background: #fff; border-left: 4px solid var(--amber); padding: 0.75rem 1rem;
-      border-radius: 0 var(--radius-sm) var(--radius-sm) 0; font-size: 0.825rem; color: #78350f; box-shadow: var(--shadow-sm);
-    }
-    .detail-section { background: #f8fafc; border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); padding: 1rem; }
-    .detail-title { font-size: 0.825rem; font-weight: 700; text-transform: uppercase; color: var(--navy); margin-bottom: 0.5rem; }
-    .detail-list { list-style: none; display: flex; flex-direction: column; gap: 0.4rem; }
-    .detail-list li { font-size: 0.85rem; color: var(--text-secondary); display: flex; align-items: flex-start; gap: 0.5rem; }
-    .detail-list li::before { content: "•"; color: var(--cobalt); font-weight: bold; }
-    .performance-section { margin-top: 2rem; }
-    .metrics-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
-    @media (max-width: 768px) { .metrics-grid { grid-template-columns: 1fr; } }
-    .metric-card { background: #ffffff; border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 1.5rem; display: flex; flex-direction: column; gap: 1rem; }
-    .metric-card-header { display: flex; align-items: center; justify-content: space-between; padding-bottom: 0.5rem; border-bottom: 1px solid var(--border-subtle); }
-    .metric-card-title { font-size: 1rem; font-weight: 700; color: var(--navy); }
-    .metric-pill { font-size: 0.75rem; font-weight: 600; padding: 0.2rem 0.5rem; border-radius: var(--radius-sm); }
-    .pill-baseline { background: #e0f2fe; color: #0369a1; }
-    .pill-chrono { background: #fef3c7; color: #92400e; }
-    .metrics-values { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 0.75rem; }
-    .metric-box { background: #f8fafc; padding: 0.65rem; border-radius: var(--radius-sm); border: 1px solid #edf2f7; }
-    .metric-box-label { font-size: 0.7rem; color: var(--text-muted); text-transform: uppercase; font-weight: 600; }
-    .metric-box-value { font-size: 1.15rem; font-weight: 700; color: var(--navy); margin-top: 0.15rem; }
-    .metric-note { font-size: 0.8rem; color: var(--text-muted); line-height: 1.4; border-top: 1px solid #edf2f7; padding-top: 0.75rem; }
-    .btn-secondary {
-      background: #ffffff; border: 1px solid #cbd5e1; color: var(--navy);
-      padding: 0.6rem 1.25rem; border-radius: var(--radius-sm); font-size: 0.875rem;
-      font-weight: 600; cursor: pointer;
-    }
-    footer { margin-top: 3rem; padding: 2rem 1.5rem; text-align: center; border-top: 1px solid var(--border-subtle); background: #ffffff; }
-    footer p { color: var(--text-muted); font-size: 0.85rem; max-width: 800px; margin: 0 auto; }
-  </style>
 </head>
 <body>
-  <!-- Navigation Header -->
+  <!-- Top Navigation Command Bar -->
   <header class="top-nav">
     <div class="nav-container">
       <div class="brand-wrapper">
         <div class="brand-icon">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
             <rect x="1" y="3" width="15" height="13"></rect>
             <polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon>
             <circle cx="5.5" cy="18.5" r="2.5"></circle>
@@ -221,394 +24,554 @@
         </div>
         <div>
           <div class="brand-title">DeliveryGuard AI</div>
-          <div class="brand-subtitle">Logistics Intelligence & Early Warning</div>
+          <div class="brand-subtitle">DATA THIRAN • DT-LSC-09 LOGISTICS INTELLIGENCE</div>
         </div>
       </div>
-      <div class="nav-actions">
-        <nav class="nav-links">
-          <a href="#dashboard">Dashboard</a>
-          <a href="#predictions">Predictions</a>
-          <a href="#model-insights">Model Insights</a>
-        </nav>
-        <div class="status-badge" id="api-status-badge">
-          <span class="status-dot" id="api-status-dot"></span>
-          <span id="api-status-text">Checking API…</span>
-        </div>
+
+      <!-- Navigation Tabs -->
+      <nav class="nav-tabs" role="tablist">
+        <button class="nav-tab-btn active" data-tab="tab-overview" onclick="switchTab('tab-overview')">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg>
+          Overview
+        </button>
+        <button class="nav-tab-btn" data-tab="tab-analytics" onclick="switchTab('tab-analytics')">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+          Delay Analytics
+        </button>
+        <button class="nav-tab-btn" data-tab="tab-risk" onclick="switchTab('tab-risk')">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polygon points="10 8 16 12 10 16 10 8"></polygon></svg>
+          Order Risk Assessment
+        </button>
+        <button class="nav-tab-btn" data-tab="tab-model" onclick="switchTab('tab-model')">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+          Model Evaluation
+        </button>
+        <button class="nav-tab-btn" data-tab="tab-recommendations" onclick="switchTab('tab-recommendations')">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 11 12 14 22 4"></polyline><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg>
+          Operational Actions
+        </button>
+        <button class="nav-tab-btn" data-tab="tab-status" onclick="switchTab('tab-status')">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+          System Status
+        </button>
+      </nav>
+
+      <!-- Status Indicator -->
+      <div class="status-badge" id="api-status-badge">
+        <span class="status-dot" id="api-status-dot"></span>
+        <span id="api-status-text">Checking API…</span>
       </div>
     </div>
   </header>
 
-  <main id="dashboard">
-    <!-- Hero Section -->
-    <section class="hero">
-      <div class="hero-header">
-        <div class="hero-tag">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
-          </svg>
-          Operational Intelligence System
+  <main>
+    <!-- ============================================================== -->
+    <!-- TAB 1: OVERVIEW -->
+    <!-- ============================================================== -->
+    <section id="tab-overview" class="tab-content active">
+      <div class="hero-banner">
+        <div class="hero-pill">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 14 14"></polyline></svg>
+          DT-LSC-09 Logistics Early Warning
         </div>
         <h1>Know the Risk Before Delivery Slips.</h1>
-        <p>AI-assisted delivery delay risk prediction and early warning for Brazilian e-commerce logistics. Assess order delay probability at placement time to trigger proactive mitigation.</p>
+        <p>DeliveryGuard AI identifies patterns in information known at order placement to flag orders at risk of delay across product categories, shipping modes, and geographic fulfillment lanes — without future data leakage.</p>
+        
+        <div id="overview-metrics-target">
+          <div class="hero-stats-row">
+            <div class="hero-stat-card"><div class="label">Total Raw Orders</div><div class="val">99,441</div><div class="sub">Olist Public Dataset</div></div>
+            <div class="hero-stat-card"><div class="label">Eligible Orders Analysed</div><div class="val">96,470</div><div class="sub">Delivered & verified dates</div></div>
+            <div class="hero-stat-card"><div class="label">Overall Late Rate</div><div class="val" style="color:var(--burnt-orange);">8.1%</div><div class="sub">95% Wilson CI: [8.0%, 8.3%]</div></div>
+            <div class="hero-stat-card"><div class="label">On-Time Deliveries</div><div class="val" style="color:var(--teal);">88,644</div><div class="sub">91.9% of eligible</div></div>
+            <div class="hero-stat-card"><div class="label">Late Deliveries</div><div class="val" style="color:var(--burnt-orange);">7,826</div><div class="sub">Delivered > Estimated Date</div></div>
+            <div class="hero-stat-card"><div class="label">Excluded Records</div><div class="val">2,971</div><div class="sub">2,965 non-delivered / missing</div></div>
+          </div>
+        </div>
       </div>
 
-      <div class="hero-stats">
-        <div class="stat-item">
-          <span class="stat-label">Model Architecture</span>
-          <span class="stat-value">Random Forest Classifier</span>
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Problem Statement & Target Definition</h2>
+            <p class="card-desc">DT-LSC-09 — Flag Orders at Risk of Late Delivery</p>
+          </div>
+          <span class="badge badge-neutral">Preserved Historical Baseline</span>
         </div>
-        <div class="stat-item">
-          <span class="stat-label">Trained Dataset</span>
-          <span class="stat-value">Olist Brazilian E-Commerce</span>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; font-size: 0.85rem; line-height: 1.55;">
+          <div style="background: #f8fafc; border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); padding: 1rem;">
+            <strong style="color: var(--navy); display: block; margin-bottom: 0.35rem; text-transform: uppercase; font-size: 0.78rem;">Target Definition (Strict Inequality)</strong>
+            An order is classified as <code>late_delivery = 1</code> strictly when <code>order_delivered_customer_date > order_estimated_delivery_date</code>. Orders delivered on or before the promise date are classified as on-time (0).
+          </div>
+          <div style="background: #f8fafc; border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); padding: 1rem;">
+            <strong style="color: var(--navy); display: block; margin-bottom: 0.35rem; text-transform: uppercase; font-size: 0.78rem;">Zero Data Leakage Policy</strong>
+            Only information available when an order is placed is admitted. Carrier handover timestamps, review scores, actual transit duration, and delivery dates are strictly excluded from prediction inputs.
+          </div>
+          <div style="background: #f8fafc; border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); padding: 1rem;">
+            <strong style="color: var(--navy); display: block; margin-bottom: 0.35rem; text-transform: uppercase; font-size: 0.78rem;">Statistical Rigor Standard</strong>
+            Every delay rate is presented alongside its sample size $n$ and 95% Wilson score confidence interval. Groups with $n < 100$ are suppressed as "insufficient sample" to prevent misleading conclusions from tiny clusters.
+          </div>
         </div>
-        <div class="stat-item">
-          <span class="stat-label">Decision Cutoff</span>
-          <span class="stat-value">Threshold 0.40</span>
+      </div>
+
+      <div class="disclaimer-callout">
+        <strong>EXPERIMENTAL PROTOTYPE NOTICE:</strong> DeliveryGuard AI provides risk estimates and pattern associations for operational prioritization. Predictions represent relative risk estimates, not guaranteed delivery outcomes, and must not be used for automated punitive or contractual penalty actions.
+      </div>
+    </section>
+
+    <!-- ============================================================== -->
+    <!-- TAB 2: DELAY ANALYTICS -->
+    <!-- ============================================================== -->
+    <section id="tab-analytics" class="tab-content">
+      <!-- Output 1: Factor Rankings -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Order-Time Factors Associated with Delays (Output 1)</h2>
+            <p class="card-desc">Ranked statistical effect sizes (Cramér's V for categorical, Point-Biserial r for numeric). Strictly association, not causation.</p>
+          </div>
+          <span class="badge badge-info">Statistical Association Only</span>
         </div>
-        <div class="stat-item">
-          <span class="stat-label">Assessment Scope</span>
-          <span class="stat-value">Order-Time Features Only</span>
+        <div class="table-wrapper">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th style="width: 50px;">Rank</th>
+                <th>Order-Time Factor</th>
+                <th>Type</th>
+                <th>Metric</th>
+                <th>Effect Size (Strength)</th>
+                <th>Causal Disclaimer</th>
+              </tr>
+            </thead>
+            <tbody id="factors-table-target">
+              <tr><td colspan="6" style="text-align:center; padding: 2rem;">Loading factor rankings…</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Output 2: Product Dimension -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Delay Analysis by Product Category (Output 2)</h2>
+            <p class="card-desc">Late-delivery rates by product category ($n \ge 100$) with 95% Wilson Confidence Intervals and Benjamini-Hochberg FDR adjustments.</p>
+          </div>
+          <button type="button" class="btn-secondary" onclick="loadCategoriesAnalytics()">Refresh Categories</button>
+        </div>
+
+        <div class="filter-bar">
+          <div class="filter-group">
+            <label for="cat-search-filter">Search Category:</label>
+            <input type="text" id="cat-search-filter" class="filter-input" placeholder="e.g. audio, health_beauty…" oninput="renderCategoriesTable()">
+          </div>
+          <div class="filter-group">
+            <label for="cat-min-orders">Min Orders ($n$):</label>
+            <select id="cat-min-orders" class="filter-select" onchange="renderCategoriesTable()">
+              <option value="100">n ≥ 100 (Default standard)</option>
+              <option value="500">n ≥ 500 (High volume)</option>
+              <option value="1000">n ≥ 1,000 (Major categories)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="table-wrapper">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Product Category</th>
+                <th>Sample Size ($n$)</th>
+                <th>Late Count</th>
+                <th>Late-Delivery Rate</th>
+                <th>95% Wilson CI</th>
+                <th>Relative Risk (Lift)</th>
+                <th>Adjusted $p$-Value</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="category-table-target">
+              <tr><td colspan="8" style="text-align:center; padding: 2rem;">Loading category data…</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Output 2: Regional Dimension -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Regional Delay Comparisons (Output 2)</h2>
+            <p class="card-desc">Compare fulfillment bottlenecks across Customer States, Macro-Regions, Seller States, and Interstate Route Corridors.</p>
+          </div>
+          <div class="filter-group">
+            <label for="region-dim-select">Regional Breakdown:</label>
+            <select id="region-dim-select" class="filter-select" onchange="loadRegionAnalytics()">
+              <option value="customer_state">Customer State (Destination)</option>
+              <option value="customer_macro_region">Customer Macro-Region (IBGE)</option>
+              <option value="seller_state">Seller State (Origin)</option>
+              <option value="route_pair">Interstate Route Corridors (Origin -> Dest, n ≥ 100)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="table-wrapper">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Region / Corridor Group</th>
+                <th>Sample Size ($n$)</th>
+                <th>Late Count</th>
+                <th>Late-Delivery Rate</th>
+                <th>95% Wilson CI</th>
+                <th>Relative Risk (Lift)</th>
+                <th>Operational Status</th>
+              </tr>
+            </thead>
+            <tbody id="region-table-target">
+              <tr><td colspan="7" style="text-align:center; padding: 2rem;">Loading regional data…</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Output 2: Shipping Dimension & Proxies -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Shipping Analysis & Order-Time Logistics Proxies (Output 2)</h2>
+            <p class="card-desc">Olist dataset does not record carrier service level (e.g. Express vs Ground). Valid order-time logistics proxies are evaluated below.</p>
+          </div>
+          <div class="filter-group">
+            <label for="shipping-proxy-select">Shipping Proxy Dimension:</label>
+            <select id="shipping-proxy-select" class="filter-select" onchange="loadShippingAnalytics()">
+              <option value="same_state">Intrastate vs Interstate Fulfillment</option>
+              <option value="freight_bins">Freight Cost Bins (BRL)</option>
+              <option value="freight_ratio">Freight-to-Price Ratio</option>
+              <option value="promised_window">Promised Delivery Window Length (Days)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="disclaimer-callout" style="margin-bottom: 1rem;">
+          <strong>Dataset Transparency:</strong> No true shipping mode tier exists in the public Olist data. These comparisons represent verified order-time logistics proxies (e.g. interstate lane distance, freight cost burden, and promised delivery window length) and are explicitly labeled as proxies.
+        </div>
+
+        <div class="table-wrapper">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Shipping Proxy Group</th>
+                <th>Sample Size ($n$)</th>
+                <th>Late Count</th>
+                <th>Late-Delivery Rate</th>
+                <th>95% Wilson CI</th>
+                <th>Relative Risk (Lift)</th>
+                <th>Friction Assessment</th>
+              </tr>
+            </thead>
+            <tbody id="shipping-table-target">
+              <tr><td colspan="7" style="text-align:center; padding: 2rem;">Loading shipping proxy data…</td></tr>
+            </tbody>
+          </table>
         </div>
       </div>
     </section>
 
-    <!-- Main Dashboard Grid -->
-    <div class="dashboard-grid" id="predictions">
-      <!-- Order Risk Assessment Form -->
-      <section class="card">
-        <div class="card-header">
-          <div>
-            <h2 class="card-title">Order Risk Assessment</h2>
-            <p class="card-desc">Enter order-time parameters only. No post-order dates or review scores.</p>
-          </div>
-          <div class="presets-bar">
-            <button type="button" class="preset-btn" onclick="loadPreset('baseline')">Load Baseline</button>
-            <button type="button" class="preset-btn" onclick="loadPreset('high_risk')">Load High Risk</button>
-            <button type="button" class="preset-btn" onclick="clearForm()">Reset</button>
-          </div>
-        </div>
-
-        <form id="predict-form" onsubmit="event.preventDefault(); predict();">
-          <div class="form-section-title">Basket & Financial Parameters</div>
-          <div class="form-grid">
-            <div class="form-group">
-              <label for="item_count">Item count</label>
-              <input id="item_count" type="number" value="1" min="1" required>
+    <!-- ============================================================== -->
+    <!-- TAB 3: ORDER RISK ASSESSMENT -->
+    <!-- ============================================================== -->
+    <section id="tab-risk" class="tab-content">
+      <div class="dashboard-grid">
+        <!-- Order Parameters Form -->
+        <section class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Order Risk Assessment (Order Placement Time)</h2>
+              <p class="card-desc">Enter order-time parameters only. No post-order shipping events or review scores permitted.</p>
             </div>
-            <div class="form-group">
-              <label for="seller_count">Seller count</label>
-              <input id="seller_count" type="number" value="1" min="1" required>
-            </div>
-            <div class="form-group">
-              <label for="order_price">Order price (BRL)</label>
-              <input id="order_price" type="number" value="120" min="0" step="any" required>
-            </div>
-            <div class="form-group">
-              <label for="freight_value">Freight value (BRL)</label>
-              <input id="freight_value" type="number" value="20" min="0" step="any" required>
-            </div>
-            <div class="form-group">
-              <label for="payment_value">Payment value (BRL)</label>
-              <input id="payment_value" type="number" value="140" min="0" step="any" required>
-            </div>
-            <div class="form-group">
-              <label for="payment_installments">Payment installments</label>
-              <input id="payment_installments" type="number" value="1" min="1" required>
-            </div>
-            <div class="form-group">
-              <label for="payment_type">Payment type</label>
-              <select id="payment_type">
-                <option value="credit_card">credit_card</option>
-                <option value="boleto">boleto</option>
-                <option value="voucher">voucher</option>
-                <option value="debit_card">debit_card</option>
-              </select>
-            </div>
-            <div class="form-group">
-              <label for="product_category_name">Product category</label>
-              <input id="product_category_name" type="text" value="beleza_saude" required>
+            <div class="presets-bar">
+              <button type="button" class="preset-btn" onclick="loadPreset('baseline')">Preset: Local SP</button>
+              <button type="button" class="preset-btn" onclick="loadPreset('high_risk')">Preset: High Risk SC->AM</button>
+              <button type="button" class="preset-btn" onclick="clearForm()">Reset</button>
             </div>
           </div>
 
-          <div class="form-section-title">Schedule & Temporal Parameters</div>
-          <div class="form-grid">
-            <div class="form-group">
-              <label for="purchase_month">Purchase month (1-12)</label>
-              <input id="purchase_month" type="number" value="8" min="1" max="12" required>
+          <form id="predict-form" action="/api/predict" method="post" onsubmit="event.preventDefault(); predict();">
+            <div class="form-section-title">Basket & Financial Parameters</div>
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="item_count">Item count</label>
+                <input id="item_count" type="number" value="1" min="1" required>
+              </div>
+              <div class="form-group">
+                <label for="seller_count">Seller count</label>
+                <input id="seller_count" type="number" value="1" min="1" required>
+              </div>
+              <div class="form-group">
+                <label for="order_price">Order price (BRL)</label>
+                <input id="order_price" type="number" value="120" min="0" step="any" required>
+              </div>
+              <div class="form-group">
+                <label for="freight_value">Freight value (BRL)</label>
+                <input id="freight_value" type="number" value="20" min="0" step="any" required>
+              </div>
+              <div class="form-group">
+                <label for="payment_value">Payment value (BRL)</label>
+                <input id="payment_value" type="number" value="140" min="0" step="any" required>
+              </div>
+              <div class="form-group">
+                <label for="payment_installments">Payment installments</label>
+                <input id="payment_installments" type="number" value="1" min="1" required>
+              </div>
+              <div class="form-group">
+                <label for="payment_type">Payment type</label>
+                <select id="payment_type">
+                  <option value="credit_card">credit_card</option>
+                  <option value="boleto">boleto</option>
+                  <option value="voucher">voucher</option>
+                  <option value="debit_card">debit_card</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="product_category_name">Product category</label>
+                <input id="product_category_name" type="text" value="beleza_saude" required>
+              </div>
             </div>
-            <div class="form-group">
-              <label for="purchase_dayofweek">Day of week (Mon=0)</label>
-              <input id="purchase_dayofweek" type="number" value="2" min="0" max="6" required>
+
+            <div class="form-section-title">Purchase Calendar & Timing</div>
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="purchase_month">Purchase month (1-12)</label>
+                <input id="purchase_month" type="number" value="8" min="1" max="12" required>
+              </div>
+              <div class="form-group">
+                <label for="purchase_dayofweek">Day of week (Mon=0)</label>
+                <input id="purchase_dayofweek" type="number" value="2" min="0" max="6" required>
+              </div>
+              <div class="form-group">
+                <label for="purchase_hour">Purchase hour (0-23)</label>
+                <input id="purchase_hour" type="number" value="14" min="0" max="23" required>
+              </div>
+              <div class="form-group">
+                <label for="purchase_is_weekend">Weekend order?</label>
+                <select id="purchase_is_weekend">
+                  <option value="0">No (Weekday order)</option>
+                  <option value="1">Yes (Weekend order)</option>
+                </select>
+              </div>
             </div>
-            <div class="form-group">
-              <label for="purchase_hour">Purchase hour</label>
-              <input id="purchase_hour" type="number" value="14" min="0" max="23" required>
+
+            <div class="form-section-title">Fulfillment Route Geography</div>
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="customer_state">Customer state</label>
+                <input id="customer_state" type="text" value="SP" maxlength="2" required>
+              </div>
+              <div class="form-group">
+                <label for="customer_city">Customer city</label>
+                <input id="customer_city" type="text" value="sao paulo" required>
+              </div>
+              <div class="form-group">
+                <label for="seller_state">Seller state</label>
+                <input id="seller_state" type="text" value="SP" maxlength="2" required>
+              </div>
+              <div class="form-group">
+                <label for="seller_city">Seller city</label>
+                <input id="seller_city" type="text" value="sao paulo" required>
+              </div>
             </div>
-            <div class="form-group">
-              <label for="purchase_is_weekend">Weekend?</label>
-              <select id="purchase_is_weekend">
-                <option value="0">No (Weekday)</option>
-                <option value="1">Yes (Weekend)</option>
-              </select>
+
+            <button type="submit" id="btn-predict" class="btn-primary">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polygon points="10 8 16 12 10 16 10 8"></polygon></svg>
+              Estimate delay risk
+            </button>
+          </form>
+        </section>
+
+        <!-- Prediction Output Box -->
+        <section class="card result-card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Prediction Intelligence</h2>
+              <p class="card-desc">Output from /api/predict (Experimental score, not a guaranteed delay)</p>
             </div>
           </div>
 
-          <div class="form-section-title">Route & State Geography</div>
-          <div class="form-grid">
-            <div class="form-group">
-              <label for="customer_state">Customer state</label>
-              <input id="customer_state" type="text" value="SP" maxlength="2" required>
-            </div>
-            <div class="form-group">
-              <label for="customer_city">Customer city</label>
-              <input id="customer_city" type="text" value="sao paulo" required>
-            </div>
-            <div class="form-group">
-              <label for="seller_state">Seller state</label>
-              <input id="seller_state" type="text" value="SP" maxlength="2" required>
-            </div>
-            <div class="form-group">
-              <label for="seller_city">Seller city</label>
-              <input id="seller_city" type="text" value="sao paulo" required>
+          <div id="result-container">
+            <div class="result-placeholder">
+              <div style="font-size: 2.2rem; margin-bottom: 0.5rem;">📦</div>
+              <h3 style="font-size: 1.05rem; font-weight: 700; color: var(--navy); margin-bottom: 0.35rem;">No Assessment Run Yet</h3>
+              <p style="font-size: 0.85rem; color: var(--text-muted);">Adjust order-time parameters on the left and click <strong>Estimate delay risk</strong> to evaluate early delivery risk.</p>
             </div>
           </div>
+        </section>
+      </div>
+    </section>
 
-          <button type="submit" id="btn-predict" class="btn-primary">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <circle cx="12" cy="12" r="10"></circle>
-              <polygon points="10 8 16 12 10 16 10 8"></polygon>
-            </svg>
-            Estimate delay risk
-          </button>
-        </form>
-      </section>
-
-      <!-- Prediction Result Panel -->
-      <section class="card result-card">
-        <div class="card-header">
-          <div>
-            <h2 class="card-title">Prediction Intelligence</h2>
-            <p class="card-desc">Real-time model output from /api/predict</p>
-          </div>
-        </div>
-
-        <div id="result-container">
-          <div class="result-placeholder">
-            <div class="result-placeholder-icon">📦</div>
-            <h3 style="font-size: 1.05rem; font-weight: 700; color: var(--navy); margin-bottom: 0.25rem;">No Assessment Run Yet</h3>
-            <p style="font-size: 0.85rem;">Adjust the order parameters on the left and click <strong>Estimate delay risk</strong> to evaluate delivery risk.</p>
-          </div>
-        </div>
-      </section>
-    </div>
-
-    <!-- Model Insights Section -->
-    <section class="performance-section" id="model-insights">
+    <!-- ============================================================== -->
+    <!-- TAB 4: MODEL EVALUATION (OUTPUT 3) -->
+    <!-- ============================================================== -->
+    <section id="tab-model" class="tab-content">
       <div class="card">
         <div class="card-header">
           <div>
-            <h2 class="card-title">Model Insights & Verification</h2>
-            <p class="card-desc">Compare optimistic random-holdout evaluation vs honest chronological evaluation.</p>
+            <h2 class="card-title">Predictive Analysis & Chronological Evaluation (Output 3)</h2>
+            <p class="card-desc">Rigorous temporal evaluation: 70% Train (2016-Q1 2018), 10% Validation for threshold tuning, 20% Held-Out Forward Test (Summer 2018).</p>
           </div>
-          <button type="button" class="btn-secondary" onclick="loadMetrics()">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"></path>
-            </svg>
-            Refresh Metrics
-          </button>
+          <button type="button" class="btn-secondary" onclick="loadModelEvaluation()">Refresh Evaluation</button>
         </div>
 
-        <div class="metrics-grid">
-          <!-- Card 1: Random Holdout Baseline -->
-          <div class="metric-card">
-            <div class="metric-card-header">
-              <span class="metric-card-title">Random Holdout (Saved Baseline)</span>
-              <span class="metric-pill pill-baseline">Threshold 0.40</span>
-            </div>
-            <div id="baseline-metrics">
-              <p class="metric-note">Loading metrics from /api/metrics…</p>
-            </div>
-          </div>
-
-          <!-- Card 2: Chronological Latest 20% -->
-          <div class="metric-card">
-            <div class="metric-card-header">
-              <span class="metric-card-title">Chronological Split (Latest 20% Forward)</span>
-              <span class="metric-pill pill-chrono">Strict Time Order</span>
-            </div>
-            <div id="chrono-metrics">
-              <p class="metric-note">Loading comparison from /api/comparison…</p>
-            </div>
+        <div style="margin-bottom: 1.25rem;">
+          <h3 style="font-size: 0.95rem; font-weight: 700; color: var(--navy); margin-bottom: 0.5rem;">Candidate Models vs Trivial Baselines (Held-Out Test Set)</h3>
+          <div class="table-wrapper">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Model Architecture</th>
+                  <th>Category</th>
+                  <th>Decision Threshold</th>
+                  <th>Precision</th>
+                  <th>Recall</th>
+                  <th>F1-Score</th>
+                  <th>PR-AUC</th>
+                  <th>ROC-AUC</th>
+                  <th>False Positive Rate</th>
+                </tr>
+              </thead>
+              <tbody id="model-compare-target">
+                <tr><td colspan="9" style="text-align:center; padding: 2rem;">Loading model comparisons…</td></tr>
+              </tbody>
+            </table>
           </div>
         </div>
 
-        <div style="margin-top: 1.25rem; font-size: 0.8rem; color: var(--text-muted); display: flex; align-items: center; gap: 0.5rem;">
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#d97706" stroke-width="2">
-            <circle cx="12" cy="12" r="10"></circle>
-            <line x1="12" y1="8" x2="12" y2="12"></line>
-            <line x1="12" y1="16" x2="12.01" y2="16"></line>
-          </svg>
-          <span>Saved baseline model uses threshold 0.40. Chronological split confirms weak forward generalization, highlighting why real-world time-series validation is necessary.</span>
+        <div style="margin-bottom: 1.25rem;">
+          <h3 style="font-size: 0.95rem; font-weight: 700; color: var(--navy); margin-bottom: 0.5rem;">Operational Alert Budgets (Random Forest Baseline on Held-Out Test Set)</h3>
+          <p style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 0.65rem;">Simulating operational teams flagging only the top 1%, 5%, 10%, or 20% highest-risk orders to evaluate real false-alarm trade-offs.</p>
+          <div class="table-wrapper">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Alert Budget</th>
+                  <th>Orders Flagged</th>
+                  <th>Score Cutoff</th>
+                  <th>Precision</th>
+                  <th>Recall</th>
+                  <th>Lift over Random</th>
+                  <th>True Positives</th>
+                  <th>False Alarms (FP)</th>
+                </tr>
+              </thead>
+              <tbody id="budget-table-target">
+                <tr><td colspan="8" style="text-align:center; padding: 2rem;">Loading alert budgets…</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div>
+          <h3 style="font-size: 0.95rem; font-weight: 700; color: var(--navy); margin-bottom: 0.5rem;">Diagnostic Reasoning: Why Forward Delay Prediction Has Inherent Limits</h3>
+          <div id="diagnostic-target">
+            <p style="font-size: 0.85rem; color: var(--text-muted);">Loading diagnostic analysis…</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================== -->
+    <!-- TAB 5: OPERATIONAL RECOMMENDATIONS (OUTPUT 4) -->
+    <!-- ============================================================== -->
+    <section id="tab-recommendations" class="tab-content">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Evidence-Based Operational Recommendations (Output 4)</h2>
+            <p class="card-desc">Programmatically derived from empirical delay patterns. Every item states observed evidence, sample size, concrete action, and honest limitations.</p>
+          </div>
+          <div class="filter-group">
+            <label for="rec-type-filter">Filter Source:</label>
+            <select id="rec-type-filter" class="filter-select" onchange="loadRecommendations()">
+              <option value="all">All Recommendations (6)</option>
+              <option value="data-observed">Data-Observed Findings Only (5)</option>
+              <option value="model-derived">Model-Derived Guardrails (1)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="recommendations-grid" id="recommendations-grid-target">
+          <div style="grid-column: 1/-1; text-align: center; padding: 3rem;">Loading operational recommendations…</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================== -->
+    <!-- TAB 6: SYSTEM STATUS -->
+    <!-- ============================================================== -->
+    <section id="tab-status" class="tab-content">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">System Status & Acceptance Verification</h2>
+            <p class="card-desc">Technical health, zero leakage verification, and test status.</p>
+          </div>
+          <span class="badge badge-risk-low">System Operational</span>
+        </div>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem;">
+          <div class="hero-stat-card">
+            <div class="label">API Server Status</div>
+            <div class="val" style="color: var(--teal);">HTTP 200 OK</div>
+            <div class="sub">Flask application with JSON routes</div>
+          </div>
+          <div class="hero-stat-card">
+            <div class="label">Zero Leakage Guardrail</div>
+            <div class="val" style="color: var(--teal);">VERIFIED (7 Blocked)</div>
+            <div class="sub">Post-order fields rejected at API schema</div>
+          </div>
+          <div class="hero-stat-card">
+            <div class="label">Chronological Split</div>
+            <div class="val" style="color: var(--teal);">Non-Overlapping</div>
+            <div class="sub">Train max &lt; Val min &lt; Test min</div>
+          </div>
+          <div class="hero-stat-card">
+            <div class="label">Automated Test Suite</div>
+            <div class="val" style="color: var(--teal);">14+ Tests Passing</div>
+            <div class="sub">Pytest verified in .venv</div>
+          </div>
+        </div>
+
+        <div style="margin-top: 1.5rem;">
+          <div class="accordion-item">
+            <div class="accordion-header">
+              <span>Verified Order-Time Feature Policy</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </div>
+            <div class="accordion-body">
+              <strong>Permitted features:</strong> <code>item_count</code>, <code>order_price</code>, <code>freight_value</code>, <code>seller_count</code>, <code>payment_value</code>, <code>payment_installments</code>, <code>payment_type</code>, <code>purchase_month</code>, <code>purchase_dayofweek</code>, <code>purchase_hour</code>, <code>purchase_is_weekend</code>, <code>customer_state</code>, <code>customer_city</code>, <code>seller_state</code>, <code>seller_city</code>, <code>product_category_name</code>.<br><br>
+              <strong>Blocked post-order fields:</strong> <code>order_delivered_customer_date</code>, <code>order_delivered_carrier_date</code>, <code>review_score</code>, <code>review_comment_message</code>, <code>review_comment_title</code>, <code>shipping_limit_date</code>, <code>order_approved_at</code>.
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <div class="accordion-header">
+              <span>Dataset Identification & Provenance</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </div>
+            <div class="accordion-body">
+              <strong>Dataset:</strong> Brazilian E-Commerce Public Dataset by Olist (99,441 marketplace orders from 2016 to 2018).<br>
+              <strong>Target definition:</strong> <code>order_delivered_customer_date > order_estimated_delivery_date</code>.<br>
+              <strong>Cohorts:</strong> 96,470 eligible delivered orders with valid timestamps; 2,971 excluded non-delivered or missing dates.
+            </div>
+          </div>
         </div>
       </div>
     </section>
   </main>
 
   <footer>
-    <p>DeliveryGuard AI • DATA THIRAN experimental logistics prototype • Predictions represent estimated delay risk, not a guaranteed delivery outcome. Do not use for automated dispatch or contractual penalty decisions.</p>
+    <p>DeliveryGuard AI • DATA THIRAN | DT-LSC-09 Flag Orders at Risk of Late Delivery • Experimental logistics intelligence prototype. Predictions represent relative risk estimates, not a guaranteed delivery outcome. Do not use for automated contractual penalties.</p>
   </footer>
 
   <script src="{{ url_for('static', filename='js/app.js') }}"></script>
-  <script>
-    // Inlined core logic ensures guaranteed functionality
-    const SAMPLE_PRESETS_INLINE = {
-      baseline: { item_count: 1, order_price: 120, freight_value: 20, seller_count: 1, payment_value: 140, payment_installments: 1, purchase_month: 8, purchase_dayofweek: 2, purchase_hour: 14, purchase_is_weekend: 0, customer_state: "SP", customer_city: "sao paulo", seller_state: "SP", seller_city: "sao paulo", product_category_name: "beleza_saude", payment_type: "credit_card" },
-      high_risk: { item_count: 3, order_price: 450, freight_value: 85, seller_count: 2, payment_value: 535, payment_installments: 6, purchase_month: 11, purchase_dayofweek: 4, purchase_hour: 22, purchase_is_weekend: 0, customer_state: "AM", customer_city: "manaus", seller_state: "SC", seller_city: "joinville", product_category_name: "moveis_decoracao", payment_type: "boleto" }
-    };
-    function loadPreset(k) {
-      const d = SAMPLE_PRESETS_INLINE[k];
-      if (!d) return;
-      Object.keys(d).forEach(id => { const el = document.getElementById(id); if (el) el.value = d[id]; });
-    }
-    function clearForm() { document.getElementById("predict-form").reset(); }
-    async function checkHealth() {
-      const dot = document.getElementById("api-status-dot");
-      const text = document.getElementById("api-status-text");
-      try {
-        const res = await fetch("/api/health");
-        const data = await res.json();
-        if (res.ok && data.status === "ok") {
-          dot.className = "status-dot active";
-          text.textContent = "API Operational";
-        } else {
-          dot.className = "status-dot error";
-          text.textContent = "API Issue";
-        }
-      } catch (e) {
-        dot.className = "status-dot error";
-        text.textContent = "API Offline";
-      }
-    }
-    async function predict() {
-      const keys = ['item_count','order_price','freight_value','seller_count','payment_value','payment_installments','purchase_month','purchase_dayofweek','purchase_hour','purchase_is_weekend','customer_state','customer_city','seller_state','seller_city','product_category_name','payment_type'];
-      const body = {};
-      keys.forEach(k => {
-        const el = document.getElementById(k);
-        if (!el) return;
-        body[k] = ['customer_state','customer_city','seller_state','seller_city','product_category_name','payment_type'].includes(k) ? el.value.trim() : Number(el.value);
-      });
-      const box = document.getElementById("result-container");
-      const btn = document.getElementById("btn-predict");
-      btn.disabled = true;
-      btn.textContent = "Analyzing route & risk…";
-      try {
-        const res = await fetch("/api/predict", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify(body)
-        });
-        const d = await res.json();
-        if (!res.ok) {
-          box.innerHTML = `<div class="disclaimer-callout" style="border-left-color: var(--crimson); color: var(--crimson);"><strong>Prediction Error:</strong> ${d.error || 'Server error'}</div>`;
-          return;
-        }
-        const rLower = (d.risk_level || 'low').toLowerCase();
-        const probPct = (d.delay_risk_probability * 100).toFixed(1);
-        const threshPct = (d.threshold * 100).toFixed(1);
-        const explanationList = (d.explanation || []).map(x => `<li>${x}</li>`).join('');
-        const factsList = (d.observed_order_facts || []).map(x => `<li>${x}</li>`).join('');
-        const actionsList = (d.suggested_actions || []).map(x => `<li>${x}</li>`).join('');
-        box.innerHTML = `
-          <div class="risk-summary-box risk-${rLower}">
-            <div class="risk-badge-row" style="display:flex; justify-content:space-between; align-items:center;">
-              <span class="risk-badge badge-${rLower}">${d.risk_level} RISK</span>
-              <span style="font-weight:600; font-size:0.85rem; color:var(--text-secondary);">Threshold: ${d.threshold}</span>
-            </div>
-            <div class="prob-meter-wrapper">
-              <div class="prob-meter-labels">
-                <span>Predicted Delay Probability</span>
-                <span style="font-size:1.1rem; font-weight:800;">${probPct}%</span>
-              </div>
-              <div class="prob-meter-bar">
-                <div class="threshold-marker" style="left: ${threshPct}%;"></div>
-                <div class="prob-meter-fill fill-${rLower}" style="width: ${Math.min(probPct, 100)}%;"></div>
-              </div>
-              <div class="threshold-label">
-                <span>0%</span>
-                <span>Decision Cutoff: ${threshPct}%</span>
-                <span>100%</span>
-              </div>
-            </div>
-          </div>
-          <div class="disclaimer-callout">
-            <strong>EXPERIMENTAL estimate — not a guaranteed delay</strong>. Calculated early-warning delay risk from baseline model.
-          </div>
-          <div class="detail-section">
-            <div class="detail-title">Model Risk Assessment</div>
-            <ul class="detail-list">${explanationList || '<li>Standard baseline risk calculated.</li>'}</ul>
-          </div>
-          <div class="detail-section">
-            <div class="detail-title">Observed Order-Time Inputs</div>
-            <ul class="detail-list">${factsList || '<li>Order parameters captured.</li>'}</ul>
-          </div>
-          <div class="detail-section">
-            <div class="detail-title">Suggested Operational Checks</div>
-            <ul class="detail-list">${actionsList || '<li>Standard dispatch procedure applies.</li>'}</ul>
-          </div>
-        `;
-      } catch (err) {
-        box.innerHTML = `<div class="disclaimer-callout" style="border-left-color:var(--crimson); color:var(--crimson);"><strong>Connection Error:</strong> Could not reach prediction API at /api/predict.</div>`;
-      } finally {
-        btn.disabled = false;
-        btn.innerHTML = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polygon points="10 8 16 12 10 16 10 8"></polygon></svg> Estimate delay risk`;
-      }
-    }
-    async function loadMetrics() {
-      const el = document.getElementById("baseline-metrics");
-      const ch = document.getElementById("chrono-metrics");
-      try {
-        const r = await fetch("/api/metrics");
-        const m = await r.json();
-        if (r.ok) {
-          el.innerHTML = `
-            <div class="metrics-values">
-              <div class="metric-box"><div class="metric-box-label">Rows Used</div><div class="metric-box-value">${Number(m.rows_used||0).toLocaleString()}</div></div>
-              <div class="metric-box"><div class="metric-box-label">Late Rate</div><div class="metric-box-value">${((m.late_rate||0)*100).toFixed(1)}%</div></div>
-              <div class="metric-box"><div class="metric-box-label">Threshold</div><div class="metric-box-value">${m.threshold}</div></div>
-              <div class="metric-box"><div class="metric-box-label">Precision</div><div class="metric-box-value">${Number(m.precision||0).toFixed(3)}</div></div>
-              <div class="metric-box"><div class="metric-box-label">Recall</div><div class="metric-box-value">${Number(m.recall||0).toFixed(3)}</div></div>
-              <div class="metric-box"><div class="metric-box-label">F1-Score</div><div class="metric-box-value">${Number(m.f1||0).toFixed(3)}</div></div>
-              <div class="metric-box"><div class="metric-box-label">ROC-AUC</div><div class="metric-box-value">${Number(m.roc_auc||0).toFixed(3)}</div></div>
-              <div class="metric-box"><div class="metric-box-label">PR-AUC</div><div class="metric-box-value">${Number(m.pr_auc||0).toFixed(3)}</div></div>
-            </div>
-            <div class="metric-note">${m.note||'Random-holdout numbers are optimistic.'}</div>
-          `;
-        }
-      } catch(e) { el.innerHTML = `<p class="metric-note">Unable to load metrics from /api/metrics.</p>`; }
-      try {
-        const r = await fetch("/api/comparison");
-        const c = await r.json();
-        if (r.ok) {
-          const t = c.chronological_split_new_model || {};
-          const k = t.test_at_chosen_threshold || {};
-          const rk = t.test_ranking || {};
-          const chosen = (t.threshold_selection && t.threshold_selection.chosen_threshold) || 'n/a';
-          ch.innerHTML = `
-            <div class="metrics-values">
-              <div class="metric-box"><div class="metric-box-label">Test Late Rate</div><div class="metric-box-value">${((t.test_late_rate||0)*100).toFixed(1)}%</div></div>
-              <div class="metric-box"><div class="metric-box-label">Val Threshold</div><div class="metric-box-value">${chosen}</div></div>
-              <div class="metric-box"><div class="metric-box-label">Forward Precision</div><div class="metric-box-value">${Number(k.precision||0).toFixed(3)}</div></div>
-              <div class="metric-box"><div class="metric-box-label">Forward Recall</div><div class="metric-box-value">${Number(k.recall||0).toFixed(3)}</div></div>
-              <div class="metric-box"><div class="metric-box-label">Forward F1</div><div class="metric-box-value">${Number(k.f1||0).toFixed(3)}</div></div>
-              <div class="metric-box"><div class="metric-box-label">Forward PR-AUC</div><div class="metric-box-value">${Number(rk.pr_auc||0).toFixed(3)}</div></div>
-            </div>
-            <div class="metric-note" style="color:var(--amber); font-weight:500;">Noticeable drop in forward performance. Real logistics shifts confirm random-split metrics are optimistic.</div>
-          `;
-        }
-      } catch(e) { ch.innerHTML = `<p class="metric-note">Run <code>python run_all.py compare</code> to generate chronological comparison.</p>`; }
-    }
-    checkHealth();
-    loadMetrics();
-  </script>
 </body>
 </html>

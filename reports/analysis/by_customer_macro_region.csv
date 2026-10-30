@@ -1,0 +1,6 @@
+group_key,display_name,n_orders,late_orders,on_time_orders,late_rate,ci_lower,ci_upper,relative_risk,p_value_raw,p_value_adjusted,is_statistically_significant,is_consistently_elevated,status,sample_note
+Northeast,Northeast,9044,1296,7748,0.1433,0.1362,0.1507,1.766,2.2928847258164998e-114,0.0,True,True,sufficient_sample,Sufficient sample
+North,North,1796,176,1620,0.098,0.0851,0.1126,1.208,0.009323050202966317,0.011654,True,False,sufficient_sample,Sufficient sample
+Central-West,Central-West,5624,448,5176,0.0797,0.0729,0.087,0.982,0.6968908043335338,0.696891,False,False,sufficient_sample,Sufficient sample
+Southeast,Southeast,66193,4932,61261,0.0745,0.0725,0.0765,0.918,1.0850989858631246e-28,0.0,True,False,sufficient_sample,Sufficient sample
+South,South,13813,974,12839,0.0705,0.0664,0.0749,0.869,8.76541037301227e-07,1e-06,True,False,sufficient_sample,Sufficient sample

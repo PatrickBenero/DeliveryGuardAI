@@ -34,6 +34,8 @@ POST_ORDER_FIELDS = {
     "review_score",
     "review_comment_message",
     "review_comment_title",
+    "shipping_limit_date",
+    "order_approved_at",
 }
 
 REQUIRED = {
@@ -564,6 +566,112 @@ def create_app(bundle=None):
             return jsonify(make_prediction(payload, bundle))
         except Exception as exc:
             return jsonify({"error": str(exc)}), 400
+
+    @app.get("/api/analytics/overview")
+    def analytics_overview():
+        summary_path = REPORTS / "analysis" / "delay_analysis_summary.json"
+        if not summary_path.exists():
+            from analysis.delay_analysis import run_full_delay_analysis
+            run_full_delay_analysis()
+        data = json.loads(summary_path.read_text(encoding="utf-8"))
+        return jsonify(data.get("overall_summary", {}))
+
+    @app.get("/api/analytics/by-category")
+    def analytics_by_category():
+        summary_path = REPORTS / "analysis" / "delay_analysis_summary.json"
+        if not summary_path.exists():
+            from analysis.delay_analysis import run_full_delay_analysis
+            run_full_delay_analysis()
+        data = json.loads(summary_path.read_text(encoding="utf-8"))
+        items = data.get("by_category", [])
+        min_n = request.args.get("min_n", type=int)
+        if min_n is not None:
+            items = [x for x in items if x.get("n_orders", 0) >= min_n]
+        sort_by = request.args.get("sort_by", "late_rate")
+        if sort_by in ("late_rate", "n_orders", "relative_risk"):
+            items = sorted(items, key=lambda x: x.get(sort_by) or 0, reverse=True)
+        limit = request.args.get("limit", type=int)
+        if limit is not None and limit > 0:
+            items = items[:limit]
+        return jsonify({"categories": items, "count": len(items)})
+
+    @app.get("/api/analytics/by-region")
+    def analytics_by_region():
+        summary_path = REPORTS / "analysis" / "delay_analysis_summary.json"
+        if not summary_path.exists():
+            from analysis.delay_analysis import run_full_delay_analysis
+            run_full_delay_analysis()
+        data = json.loads(summary_path.read_text(encoding="utf-8"))
+        dim = request.args.get("dimension", "customer_state")
+        key_map = {
+            "customer_state": "by_customer_state",
+            "customer_macro_region": "by_customer_macro_region",
+            "seller_state": "by_seller_state",
+            "route_pair": "by_route_pair",
+        }
+        target_key = key_map.get(dim, "by_customer_state")
+        items = data.get(target_key, [])
+        min_n = request.args.get("min_n", type=int)
+        if min_n is not None:
+            items = [x for x in items if x.get("n_orders", 0) >= min_n]
+        limit = request.args.get("limit", type=int)
+        if limit is not None and limit > 0:
+            items = items[:limit]
+        return jsonify({"dimension": dim, "regions": items, "count": len(items)})
+
+    @app.get("/api/analytics/by-shipping")
+    def analytics_by_shipping():
+        summary_path = REPORTS / "analysis" / "delay_analysis_summary.json"
+        if not summary_path.exists():
+            from analysis.delay_analysis import run_full_delay_analysis
+            run_full_delay_analysis()
+        data = json.loads(summary_path.read_text(encoding="utf-8"))
+        proxy_type = request.args.get("proxy_type", "all")
+        result = {
+            "shipping_mode_status": "NOT_AVAILABLE_IN_DATASET",
+            "explanation": "Olist dataset does not record carrier service tier. Valid order-time logistics proxies are provided.",
+        }
+        if proxy_type in ("all", "same_state"):
+            result["same_state"] = data.get("by_shipping_same_state", [])
+        if proxy_type in ("all", "freight_bins"):
+            result["freight_bins"] = data.get("by_shipping_freight_bins", [])
+        if proxy_type in ("all", "freight_ratio"):
+            result["freight_ratio"] = data.get("by_shipping_freight_ratio", [])
+        if proxy_type in ("all", "promised_window"):
+            result["promised_window"] = data.get("by_shipping_promised_window", [])
+        return jsonify(result)
+
+    @app.get("/api/analytics/factors")
+    def analytics_factors():
+        summary_path = REPORTS / "analysis" / "delay_analysis_summary.json"
+        if not summary_path.exists():
+            from analysis.delay_analysis import run_full_delay_analysis
+            run_full_delay_analysis()
+        data = json.loads(summary_path.read_text(encoding="utf-8"))
+        return jsonify({
+            "factors": data.get("order_time_factor_rankings", []),
+            "disclaimer": "Rankings reflect statistical association effect sizes (Cramér's V / Point-Biserial r), NOT causal proof."
+        })
+
+    @app.get("/api/analytics/recommendations")
+    def analytics_recommendations():
+        rec_path = REPORTS / "analysis" / "operational_recommendations.json"
+        if not rec_path.exists():
+            from analysis.recommendations import generate_recommendations
+            generate_recommendations()
+        items = json.loads(rec_path.read_text(encoding="utf-8"))
+        rec_type = request.args.get("type", "all")
+        if rec_type in ("data-observed", "model-derived"):
+            items = [x for x in items if x.get("type") == rec_type]
+        return jsonify({"recommendations": items, "count": len(items)})
+
+    @app.get("/api/analytics/model-evaluation")
+    def analytics_model_eval():
+        eval_path = REPORTS / "model_evaluation.json"
+        if not eval_path.exists():
+            from analysis.model_evaluation import run_model_comparison
+            run_model_comparison()
+        return jsonify(json.loads(eval_path.read_text(encoding="utf-8")))
 
     @app.get("/")
     def home():

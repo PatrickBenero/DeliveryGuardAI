@@ -1,0 +1,5 @@
+group_key,display_name,n_orders,late_orders,on_time_orders,late_rate,ci_lower,ci_upper,relative_risk,p_value_raw,p_value_adjusted,is_statistically_significant,is_consistently_elevated,status,sample_note
+> 5kg (Very Heavy),> 5kg (Very Heavy),11977,1099,10878,0.0918,0.0867,0.0971,1.131,5.694665657883911e-06,2.3e-05,True,True,sufficient_sample,Sufficient sample
+2kg - 5kg (Heavy),2kg - 5kg (Heavy),9959,856,9103,0.086,0.0806,0.0916,1.06,0.06512143078245737,0.086829,False,False,sufficient_sample,Sufficient sample
+0.5kg - 2kg (Medium),0.5kg - 2kg (Medium),33550,2697,30853,0.0804,0.0775,0.0833,0.991,0.5490594407606403,0.549059,False,False,sufficient_sample,Sufficient sample
+< 0.5kg (Light),< 0.5kg (Light),40984,3174,37810,0.0774,0.0749,0.0801,0.955,0.00033724111119126036,0.000674,True,False,sufficient_sample,Sufficient sample

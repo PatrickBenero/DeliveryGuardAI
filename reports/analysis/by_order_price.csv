@@ -1,0 +1,5 @@
+group_key,display_name,n_orders,late_orders,on_time_orders,late_rate,ci_lower,ci_upper,relative_risk,p_value_raw,p_value_adjusted,is_statistically_significant,is_consistently_elevated,status,sample_note
+Over R$250 (Premium),Over R$250 (Premium),10461,960,9501,0.0918,0.0864,0.0975,1.131,2.6147302542802438e-05,5.2e-05,True,True,sufficient_sample,Sufficient sample
+R$100 - R$250 (Mid-tier),R$100 - R$250 (Mid-tier),29359,2498,26861,0.0851,0.0819,0.0883,1.049,0.0030018010199691337,0.004002,True,True,sufficient_sample,Sufficient sample
+R$50 - R$100 (Standard),R$50 - R$100 (Standard),27606,2194,25412,0.0795,0.0763,0.0827,0.98,0.24035228361431227,0.240352,False,False,sufficient_sample,Sufficient sample
+Under R$50 (Budget),Under R$50 (Budget),29044,2174,26870,0.0749,0.0719,0.0779,0.923,3.0144972323224957e-06,1.2e-05,True,False,sufficient_sample,Sufficient sample

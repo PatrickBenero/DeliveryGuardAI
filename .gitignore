@@ -15,13 +15,14 @@ env/
 .coverage
 htmlcov/
 
-# Editor & OS files
+# Editor, OS & Vercel local cache
 .vscode/
 .idea/
 *.swp
 *.swo
 .DS_Store
 Thumbs.db
+.vercel/
 
 # Heavy raw datasets and archives (not needed at runtime)
 data/raw/

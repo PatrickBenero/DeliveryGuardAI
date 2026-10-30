@@ -1,0 +1,5 @@
+group_key,display_name,n_orders,late_orders,on_time_orders,late_rate,ci_lower,ci_upper,relative_risk,p_value_raw,p_value_adjusted,is_statistically_significant,is_consistently_elevated,status,sample_note
+<= 14 days (Short),<= 14 days (Short),12106,1138,10968,0.094,0.0889,0.0993,1.159,3.158878143536658e-08,0.0,True,False,sufficient_sample,Sufficient sample
+15 - 21 days (Standard),15 - 21 days (Standard),23520,2098,21422,0.0892,0.0856,0.0929,1.1,1.9543608870077278e-07,0.0,True,True,sufficient_sample,Sufficient sample
+22 - 30 days (Extended),22 - 30 days (Extended),41117,3512,37605,0.0854,0.0828,0.0882,1.053,2.7239710682270023e-05,2.7e-05,True,False,sufficient_sample,Sufficient sample
+> 30 days (Long window),> 30 days (Long window),19727,1078,18649,0.0546,0.0516,0.0579,0.674,1.4781847594307172e-52,0.0,True,False,sufficient_sample,Sufficient sample

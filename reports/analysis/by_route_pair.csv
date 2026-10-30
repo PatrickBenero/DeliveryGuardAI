@@ -1,0 +1,410 @@
+group_key,display_name,n_orders,late_orders,on_time_orders,late_rate,ci_lower,ci_upper,relative_risk,p_value_raw,p_value_adjusted,is_statistically_significant,is_consistently_elevated,status,sample_note
+SP -> AL,SP -> AL,255,67,188,0.2627,0.2125,0.32,3.239,6.84553977255022e-26,0.0,True,True,sufficient_sample,Sufficient sample
+MA -> SP,MA -> SP,123,31,92,0.252,0.1836,0.3355,3.107,1.1878510338143388e-11,0.0,True,True,sufficient_sample,Sufficient sample
+SP -> MA,SP -> MA,491,104,387,0.2118,0.178,0.2501,2.611,5.0331302078169326e-26,0.0,True,True,sufficient_sample,Sufficient sample
+SP -> PI,SP -> PI,329,60,269,0.1824,0.1444,0.2277,2.248,3.207916270332442e-11,0.0,True,True,sufficient_sample,Sufficient sample
+PR -> BA,PR -> BA,143,24,119,0.1678,0.1155,0.2376,2.069,0.0002649905893227401,0.000806,True,True,sufficient_sample,Sufficient sample
+SP -> SE,SP -> SE,208,34,174,0.1635,0.1194,0.2197,2.015,2.3685331774368542e-05,7.5e-05,True,True,sufficient_sample,Sufficient sample
+SP -> RJ,SP -> RJ,8158,1264,6894,0.1549,0.1473,0.163,1.91,1.8930510733296943e-143,0.0,True,True,sufficient_sample,Sufficient sample
+SP -> CE,SP -> CE,969,148,821,0.1527,0.1315,0.1768,1.883,3.734220285958551e-16,0.0,True,False,sufficient_sample,Sufficient sample
+SP -> BA,SP -> BA,2307,345,1962,0.1495,0.1356,0.1647,1.843,6.113344584887163e-34,0.0,True,True,sufficient_sample,Sufficient sample
+SP -> MS,SP -> MS,477,70,407,0.1468,0.1178,0.1813,1.809,2.2341778683825426e-07,1e-06,True,True,sufficient_sample,Sufficient sample
+SP -> ES,SP -> ES,1461,207,1254,0.1417,0.1247,0.1605,1.747,1.979780058347339e-17,0.0,True,False,sufficient_sample,Sufficient sample
+PR -> RJ,PR -> RJ,963,135,828,0.1402,0.1197,0.1635,1.728,2.2681812656495236e-11,0.0,True,False,sufficient_sample,Sufficient sample
+SP -> PA,SP -> PA,681,90,591,0.1322,0.1088,0.1597,1.629,1.4010974012617372e-06,5e-06,True,True,sufficient_sample,Sufficient sample
+SP -> TO,SP -> TO,198,25,173,0.1263,0.087,0.1797,1.556,0.027913753726866778,0.05281,False,True,sufficient_sample,Sufficient sample
+SP -> RN,SP -> RN,332,40,292,0.1205,0.0897,0.1599,1.485,0.011389905042457798,0.025719,True,True,sufficient_sample,Sufficient sample
+RJ -> BA,RJ -> BA,135,15,120,0.1111,0.0685,0.1752,1.37,0.2630019000603741,0.322985,False,False,sufficient_sample,Sufficient sample
+SP -> PB,SP -> PB,336,37,299,0.1101,0.081,0.1481,1.357,0.06431294432496351,0.115433,False,False,sufficient_sample,Sufficient sample
+SP -> SC,SP -> SC,2327,256,2071,0.11,0.0979,0.1234,1.356,2.920353769332349e-07,1e-06,True,True,sufficient_sample,Sufficient sample
+SP -> PE,SP -> PE,1133,122,1011,0.1077,0.0909,0.1271,1.327,0.001201490242676431,0.003251,True,False,sufficient_sample,Sufficient sample
+MG -> BA,MG -> BA,366,39,327,0.1066,0.0789,0.1424,1.314,0.0910952976276294,0.141704,False,False,sufficient_sample,Sufficient sample
+RJ -> SC,RJ -> SC,113,12,101,0.1062,0.0618,0.1765,1.309,0.421208295167798,0.49141,False,False,sufficient_sample,Sufficient sample
+SC -> RJ,SC -> RJ,470,48,422,0.1021,0.0779,0.1328,1.259,0.11246386647398837,0.171141,False,False,sufficient_sample,Sufficient sample
+ES -> SP,ES -> SP,100,10,90,0.1,0.0552,0.1744,1.233,0.6110972385021434,0.678997,False,False,sufficient_sample,Sufficient sample
+RJ -> RS,RJ -> RS,198,19,179,0.096,0.0623,0.145,1.183,0.5253476683843783,0.593134,False,False,sufficient_sample,Sufficient sample
+MG -> RJ,MG -> RJ,1134,106,1028,0.0935,0.0779,0.1118,1.152,0.13949565814398765,0.195294,False,False,sufficient_sample,Sufficient sample
+SP -> GO,SP -> GO,1420,131,1289,0.0923,0.0783,0.1084,1.137,0.13397382053797655,0.191391,False,False,sufficient_sample,Sufficient sample
+PR -> ES,PR -> ES,110,10,100,0.0909,0.0501,0.1593,1.121,0.8403817594640361,0.891314,False,False,sufficient_sample,Sufficient sample
+RJ -> SP,RJ -> SP,1320,120,1200,0.0909,0.0766,0.1076,1.121,0.2075225767640982,0.284835,False,False,sufficient_sample,Sufficient sample
+RJ -> PR,RJ -> PR,202,18,184,0.0891,0.0571,0.1364,1.098,0.7740120724354506,0.846576,False,False,sufficient_sample,Sufficient sample
+MG -> SC,MG -> SC,251,22,229,0.0876,0.0586,0.1291,1.08,0.7922246380760252,0.853165,False,False,sufficient_sample,Sufficient sample
+RS -> RJ,RS -> RJ,246,21,225,0.0854,0.0565,0.127,1.052,0.8988609876765296,0.917418,False,False,sufficient_sample,Sufficient sample
+SP -> DF,SP -> DF,1383,114,1269,0.0824,0.0691,0.0981,1.016,0.8969181684580521,0.917418,False,False,sufficient_sample,Sufficient sample
+MG -> PE,MG -> PE,110,9,101,0.0818,0.0436,0.1482,1.009,1.0,1.0,False,False,sufficient_sample,Sufficient sample
+SP -> RS,SP -> RS,3596,273,3323,0.0759,0.0677,0.085,0.936,0.2566971502329924,0.322985,False,False,sufficient_sample,Sufficient sample
+RJ -> GO,RJ -> GO,109,8,101,0.0734,0.0377,0.1382,0.905,0.9043115463588346,0.917418,False,False,sufficient_sample,Sufficient sample
+RJ -> MG,RJ -> MG,551,40,511,0.0726,0.0538,0.0973,0.895,0.5111219191432192,0.586533,False,False,sufficient_sample,Sufficient sample
+SP -> MT,SP -> MT,653,44,609,0.0674,0.0506,0.0892,0.831,0.22296344434470772,0.300143,False,False,sufficient_sample,Sufficient sample
+PR -> SC,PR -> SC,390,26,364,0.0667,0.0459,0.0959,0.822,0.3396275717064297,0.402948,False,False,sufficient_sample,Sufficient sample
+RJ -> RJ,RJ -> RJ,956,62,894,0.0649,0.0509,0.0823,0.799,0.07309877728584671,0.12748,False,False,sufficient_sample,Sufficient sample
+SP -> MG,SP -> MG,7440,472,6968,0.0634,0.0581,0.0692,0.782,6.910694693669361e-09,0.0,True,False,sufficient_sample,Sufficient sample
+SC -> SC,SC -> SC,255,16,239,0.0627,0.039,0.0995,0.773,0.3362922079576106,0.402948,False,False,sufficient_sample,Sufficient sample
+SP -> SP,SP -> SP,30735,1912,28823,0.0622,0.0596,0.065,0.767,6.397934402639762e-49,0.0,True,False,sufficient_sample,Sufficient sample
+SC -> RS,SC -> RS,293,18,275,0.0614,0.0392,0.095,0.757,0.2588123631442979,0.322985,False,False,sufficient_sample,Sufficient sample
+SP -> PR,SP -> PR,3119,167,2952,0.0535,0.0462,0.062,0.66,1.1849142908567718e-08,0.0,True,False,sufficient_sample,Sufficient sample
+PR -> MG,PR -> MG,817,43,774,0.0526,0.0393,0.0701,0.649,0.0033762381681136204,0.00815,True,False,sufficient_sample,Sufficient sample
+PR -> RS,PR -> RS,576,30,546,0.0521,0.0367,0.0734,0.642,0.012995817554783665,0.028428,True,False,sufficient_sample,Sufficient sample
+RS -> RS,RS -> RS,288,15,273,0.0521,0.0318,0.0841,0.642,0.08918686796247981,0.141704,False,False,sufficient_sample,Sufficient sample
+SC -> MG,SC -> MG,428,22,406,0.0514,0.0342,0.0766,0.634,0.030125929182250676,0.055495,False,False,sufficient_sample,Sufficient sample
+BA -> SP,BA -> SP,137,7,130,0.0511,0.025,0.1017,0.63,0.257765098168517,0.322985,False,False,sufficient_sample,Sufficient sample
+RS -> PR,RS -> PR,138,7,131,0.0507,0.0248,0.101,0.625,0.24895194222440997,0.322985,False,False,sufficient_sample,Sufficient sample
+MG -> RS,MG -> RS,278,14,264,0.0504,0.0302,0.0827,0.621,0.07648776008494883,0.12748,False,False,sufficient_sample,Sufficient sample
+MG -> ES,MG -> ES,171,8,163,0.0468,0.0239,0.0896,0.577,0.1320602498399987,0.191391,False,False,sufficient_sample,Sufficient sample
+SC -> SP,SC -> SP,1305,57,1248,0.0437,0.0339,0.0562,0.538,7.919293201154663e-07,3e-06,True,False,sufficient_sample,Sufficient sample
+PR -> PR,PR -> PR,714,31,683,0.0434,0.0308,0.061,0.535,0.0002777291572148489,0.00081,True,False,sufficient_sample,Sufficient sample
+MG -> SP,MG -> SP,2546,110,2436,0.0432,0.036,0.0518,0.533,1.60236861148896e-12,0.0,True,False,sufficient_sample,Sufficient sample
+PR -> DF,PR -> DF,150,6,144,0.04,0.0185,0.0845,0.493,0.08978527265781498,0.141704,False,False,sufficient_sample,Sufficient sample
+GO -> SP,GO -> SP,126,5,121,0.0397,0.0171,0.0895,0.489,0.12316043875553735,0.18343,False,False,sufficient_sample,Sufficient sample
+PR -> SP,PR -> SP,2924,104,2820,0.0356,0.0294,0.0429,0.438,6.969328380427292e-20,0.0,True,False,sufficient_sample,Sufficient sample
+MG -> DF,MG -> DF,186,6,180,0.0323,0.0149,0.0686,0.398,0.020949763261125118,0.0419,True,False,sufficient_sample,Sufficient sample
+SC -> PR,SC -> PR,285,9,276,0.0316,0.0167,0.0589,0.389,0.0030824582957677173,0.007706,True,False,sufficient_sample,Sufficient sample
+MG -> MG,MG -> MG,1525,48,1477,0.0315,0.0238,0.0415,0.388,1.1536257393818072e-12,0.0,True,False,sufficient_sample,Sufficient sample
+SP -> RO,SP -> RO,169,5,164,0.0296,0.0127,0.0674,0.365,0.02060653957214402,0.0419,True,False,sufficient_sample,Sufficient sample
+DF -> SP,DF -> SP,308,9,299,0.0292,0.0154,0.0546,0.36,0.0012074366249935256,0.003251,True,False,sufficient_sample,Sufficient sample
+PE -> SP,PE -> SP,104,3,101,0.0288,0.0099,0.0814,0.356,0.07605467822173753,0.12748,False,False,sufficient_sample,Sufficient sample
+MG -> GO,MG -> GO,150,4,146,0.0267,0.0104,0.0666,0.329,0.021726913650032934,0.042247,True,False,sufficient_sample,Sufficient sample
+RS -> MG,RS -> MG,187,5,182,0.0267,0.0115,0.0611,0.33,0.009526207522235661,0.022228,True,False,sufficient_sample,Sufficient sample
+RS -> SP,RS -> SP,667,15,652,0.0225,0.0137,0.0368,0.277,3.916172803449661e-08,0.0,True,False,sufficient_sample,Sufficient sample
+MG -> PR,MG -> PR,363,7,356,0.0193,0.0094,0.0393,0.238,2.3658674471762566e-05,7.5e-05,True,False,sufficient_sample,Sufficient sample
+DF -> MG,DF -> MG,102,1,101,0.0098,0.0017,0.0535,0.121,0.013964716781979395,0.029622,True,False,sufficient_sample,Sufficient sample
+RS -> SC,RS -> SC,116,0,116,0.0,0.0,0.0321,0.0,0.002429656893905219,0.006299,False,False,sufficient_sample,Sufficient sample
+RJ -> ES,RJ -> ES,99,2,97,0.0202,0.0056,0.0707,,,,False,False,insufficient_sample,Sample size n=99 < threshold 100; excluded from rankings.
+SP -> AM,SP -> AM,99,4,95,0.0404,0.0158,0.0993,,,,False,False,insufficient_sample,Sample size n=99 < threshold 100; excluded from rankings.
+DF -> RJ,DF -> RJ,96,7,89,0.0729,0.0358,0.1429,,,,False,False,insufficient_sample,Sample size n=96 < threshold 100; excluded from rankings.
+RJ -> DF,RJ -> DF,96,8,88,0.0833,0.0428,0.1559,,,,False,False,insufficient_sample,Sample size n=96 < threshold 100; excluded from rankings.
+RJ -> PE,RJ -> PE,91,12,79,0.1319,0.0771,0.2165,,,,False,False,insufficient_sample,Sample size n=91 < threshold 100; excluded from rankings.
+PR -> GO,PR -> GO,87,4,83,0.046,0.018,0.1123,,,,False,False,insufficient_sample,Sample size n=87 < threshold 100; excluded from rankings.
+PR -> PE,PR -> PE,86,11,75,0.1279,0.0729,0.2147,,,,False,False,insufficient_sample,Sample size n=86 < threshold 100; excluded from rankings.
+BA -> RJ,BA -> RJ,83,5,78,0.0602,0.026,0.1334,,,,False,False,insufficient_sample,Sample size n=83 < threshold 100; excluded from rankings.
+GO -> MG,GO -> MG,83,1,82,0.012,0.0021,0.0651,,,,False,False,insufficient_sample,Sample size n=83 < threshold 100; excluded from rankings.
+MG -> PA,MG -> PA,83,11,72,0.1325,0.0756,0.2219,,,,False,False,insufficient_sample,Sample size n=83 < threshold 100; excluded from rankings.
+SC -> BA,SC -> BA,77,10,67,0.1299,0.0721,0.2228,,,,False,False,insufficient_sample,Sample size n=77 < threshold 100; excluded from rankings.
+MG -> CE,MG -> CE,73,9,64,0.1233,0.0662,0.218,,,,False,False,insufficient_sample,Sample size n=73 < threshold 100; excluded from rankings.
+SC -> DF,SC -> DF,69,1,68,0.0145,0.0026,0.0776,,,,False,False,insufficient_sample,Sample size n=69 < threshold 100; excluded from rankings.
+BA -> BA,BA -> BA,66,6,60,0.0909,0.0423,0.1845,,,,False,False,insufficient_sample,Sample size n=66 < threshold 100; excluded from rankings.
+PR -> CE,PR -> CE,64,9,55,0.1406,0.0758,0.2462,,,,False,False,insufficient_sample,Sample size n=64 < threshold 100; excluded from rankings.
+MG -> MS,MG -> MS,62,4,58,0.0645,0.0254,0.1545,,,,False,False,insufficient_sample,Sample size n=62 < threshold 100; excluded from rankings.
+PE -> MG,PE -> MG,62,0,62,0.0,0.0,0.0583,,,,False,False,insufficient_sample,Sample size n=62 < threshold 100; excluded from rankings.
+MG -> MA,MG -> MA,61,10,51,0.1639,0.0916,0.2761,,,,False,False,insufficient_sample,Sample size n=61 < threshold 100; excluded from rankings.
+PR -> MT,PR -> MT,60,3,57,0.05,0.0171,0.137,,,,False,False,insufficient_sample,Sample size n=60 < threshold 100; excluded from rankings.
+ES -> RJ,ES -> RJ,59,5,54,0.0847,0.0367,0.1835,,,,False,False,insufficient_sample,Sample size n=59 < threshold 100; excluded from rankings.
+SP -> AC,SP -> AC,57,2,55,0.0351,0.0097,0.1192,,,,False,False,insufficient_sample,Sample size n=57 < threshold 100; excluded from rankings.
+GO -> RJ,GO -> RJ,56,3,53,0.0536,0.0184,0.1461,,,,False,False,insufficient_sample,Sample size n=56 < threshold 100; excluded from rankings.
+PR -> MS,PR -> MS,55,2,53,0.0364,0.01,0.1232,,,,False,False,insufficient_sample,Sample size n=55 < threshold 100; excluded from rankings.
+SC -> GO,SC -> GO,55,5,50,0.0909,0.0395,0.1958,,,,False,False,insufficient_sample,Sample size n=55 < threshold 100; excluded from rankings.
+PR -> PA,PR -> PA,54,7,47,0.1296,0.0642,0.2442,,,,False,False,insufficient_sample,Sample size n=54 < threshold 100; excluded from rankings.
+RJ -> CE,RJ -> CE,54,12,42,0.2222,0.132,0.3494,,,,False,False,insufficient_sample,Sample size n=54 < threshold 100; excluded from rankings.
+BA -> MG,BA -> MG,51,0,51,0.0,0.0,0.07,,,,False,False,insufficient_sample,Sample size n=51 < threshold 100; excluded from rankings.
+MG -> MT,MG -> MT,50,4,46,0.08,0.0315,0.1884,,,,False,False,insufficient_sample,Sample size n=50 < threshold 100; excluded from rankings.
+SC -> ES,SC -> ES,50,2,48,0.04,0.011,0.1346,,,,False,False,insufficient_sample,Sample size n=50 < threshold 100; excluded from rankings.
+DF -> DF,DF -> DF,49,3,46,0.0612,0.021,0.1652,,,,False,False,insufficient_sample,Sample size n=49 < threshold 100; excluded from rankings.
+SP -> AP,SP -> AP,49,3,46,0.0612,0.021,0.1652,,,,False,False,insufficient_sample,Sample size n=49 < threshold 100; excluded from rankings.
+MG -> PB,MG -> PB,48,6,42,0.125,0.0586,0.247,,,,False,False,insufficient_sample,Sample size n=48 < threshold 100; excluded from rankings.
+RS -> DF,RS -> DF,47,1,46,0.0213,0.0038,0.1111,,,,False,False,insufficient_sample,Sample size n=47 < threshold 100; excluded from rankings.
+ES -> MG,ES -> MG,43,0,43,0.0,0.0,0.082,,,,False,False,insufficient_sample,Sample size n=43 < threshold 100; excluded from rankings.
+PE -> RJ,PE -> RJ,42,3,39,0.0714,0.0246,0.1901,,,,False,False,insufficient_sample,Sample size n=42 < threshold 100; excluded from rankings.
+PR -> MA,PR -> MA,42,8,34,0.1905,0.0998,0.333,,,,False,False,insufficient_sample,Sample size n=42 < threshold 100; excluded from rankings.
+RS -> BA,RS -> BA,42,7,35,0.1667,0.0832,0.306,,,,False,False,insufficient_sample,Sample size n=42 < threshold 100; excluded from rankings.
+MA -> RJ,MA -> RJ,41,2,39,0.0488,0.0135,0.1614,,,,False,False,insufficient_sample,Sample size n=41 < threshold 100; excluded from rankings.
+PR -> PB,PR -> PB,40,6,34,0.15,0.0706,0.2907,,,,False,False,insufficient_sample,Sample size n=40 < threshold 100; excluded from rankings.
+SC -> PE,SC -> PE,38,2,36,0.0526,0.0146,0.1729,,,,False,False,insufficient_sample,Sample size n=38 < threshold 100; excluded from rankings.
+RJ -> PA,RJ -> PA,37,2,35,0.0541,0.015,0.177,,,,False,False,insufficient_sample,Sample size n=37 < threshold 100; excluded from rankings.
+MG -> SE,MG -> SE,36,4,32,0.1111,0.0441,0.2531,,,,False,False,insufficient_sample,Sample size n=36 < threshold 100; excluded from rankings.
+PR -> AL,PR -> AL,36,14,22,0.3889,0.2478,0.5514,,,,False,False,insufficient_sample,Sample size n=36 < threshold 100; excluded from rankings.
+DF -> BA,DF -> BA,35,2,33,0.0571,0.0158,0.1861,,,,False,False,insufficient_sample,Sample size n=35 < threshold 100; excluded from rankings.
+MG -> AL,MG -> AL,35,6,29,0.1714,0.081,0.3268,,,,False,False,insufficient_sample,Sample size n=35 < threshold 100; excluded from rankings.
+SP -> RR,SP -> RR,33,5,28,0.1515,0.0665,0.3092,,,,False,False,insufficient_sample,Sample size n=33 < threshold 100; excluded from rankings.
+BA -> PE,BA -> PE,32,2,30,0.0625,0.0173,0.2015,,,,False,False,insufficient_sample,Sample size n=32 < threshold 100; excluded from rankings.
+MG -> PI,MG -> PI,32,1,31,0.0312,0.0055,0.1574,,,,False,False,insufficient_sample,Sample size n=32 < threshold 100; excluded from rankings.
+RJ -> MS,RJ -> MS,32,4,28,0.125,0.0497,0.2807,,,,False,False,insufficient_sample,Sample size n=32 < threshold 100; excluded from rankings.
+GO -> GO,GO -> GO,31,1,30,0.0323,0.0057,0.1619,,,,False,False,insufficient_sample,Sample size n=31 < threshold 100; excluded from rankings.
+MA -> MG,MA -> MG,31,5,26,0.1613,0.0709,0.3263,,,,False,False,insufficient_sample,Sample size n=31 < threshold 100; excluded from rankings.
+SC -> MS,SC -> MS,31,1,30,0.0323,0.0057,0.1619,,,,False,False,insufficient_sample,Sample size n=31 < threshold 100; excluded from rankings.
+DF -> GO,DF -> GO,30,1,29,0.0333,0.0059,0.1667,,,,False,False,insufficient_sample,Sample size n=30 < threshold 100; excluded from rankings.
+MT -> SP,MT -> SP,30,1,29,0.0333,0.0059,0.1667,,,,False,False,insufficient_sample,Sample size n=30 < threshold 100; excluded from rankings.
+MG -> RN,MG -> RN,29,0,29,0.0,0.0,0.117,,,,False,False,insufficient_sample,Sample size n=29 < threshold 100; excluded from rankings.
+RJ -> MT,RJ -> MT,29,3,26,0.1034,0.0358,0.2639,,,,False,False,insufficient_sample,Sample size n=29 < threshold 100; excluded from rankings.
+GO -> DF,GO -> DF,28,2,26,0.0714,0.0198,0.2265,,,,False,False,insufficient_sample,Sample size n=28 < threshold 100; excluded from rankings.
+RJ -> MA,RJ -> MA,28,3,25,0.1071,0.0371,0.272,,,,False,False,insufficient_sample,Sample size n=28 < threshold 100; excluded from rankings.
+DF -> PR,DF -> PR,27,0,27,0.0,0.0,0.1246,,,,False,False,insufficient_sample,Sample size n=27 < threshold 100; excluded from rankings.
+MA -> DF,MA -> DF,27,5,22,0.1852,0.0818,0.367,,,,False,False,insufficient_sample,Sample size n=27 < threshold 100; excluded from rankings.
+PE -> BA,PE -> BA,26,0,26,0.0,0.0,0.1287,,,,False,False,insufficient_sample,Sample size n=26 < threshold 100; excluded from rankings.
+SC -> MT,SC -> MT,26,3,23,0.1154,0.04,0.2898,,,,False,False,insufficient_sample,Sample size n=26 < threshold 100; excluded from rankings.
+PR -> PI,PR -> PI,25,2,23,0.08,0.0222,0.2497,,,,False,False,insufficient_sample,Sample size n=25 < threshold 100; excluded from rankings.
+RJ -> PB,RJ -> PB,24,0,24,0.0,0.0,0.138,,,,False,False,insufficient_sample,Sample size n=24 < threshold 100; excluded from rankings.
+RS -> ES,RS -> ES,24,1,23,0.0417,0.0074,0.2024,,,,False,False,insufficient_sample,Sample size n=24 < threshold 100; excluded from rankings.
+CE -> SP,CE -> SP,23,1,22,0.0435,0.0077,0.2099,,,,False,False,insufficient_sample,Sample size n=23 < threshold 100; excluded from rankings.
+ES -> BA,ES -> BA,23,1,22,0.0435,0.0077,0.2099,,,,False,False,insufficient_sample,Sample size n=23 < threshold 100; excluded from rankings.
+PE -> PE,PE -> PE,23,1,22,0.0435,0.0077,0.2099,,,,False,False,insufficient_sample,Sample size n=23 < threshold 100; excluded from rankings.
+RS -> GO,RS -> GO,23,0,23,0.0,0.0,0.1431,,,,False,False,insufficient_sample,Sample size n=23 < threshold 100; excluded from rankings.
+BA -> RS,BA -> RS,22,1,21,0.0455,0.0081,0.218,,,,False,False,insufficient_sample,Sample size n=22 < threshold 100; excluded from rankings.
+DF -> RS,DF -> RS,22,3,19,0.1364,0.0475,0.3333,,,,False,False,insufficient_sample,Sample size n=22 < threshold 100; excluded from rankings.
+RJ -> PI,RJ -> PI,22,3,19,0.1364,0.0475,0.3333,,,,False,False,insufficient_sample,Sample size n=22 < threshold 100; excluded from rankings.
+RJ -> RN,RJ -> RN,22,3,19,0.1364,0.0475,0.3333,,,,False,False,insufficient_sample,Sample size n=22 < threshold 100; excluded from rankings.
+RS -> MT,RS -> MT,22,1,21,0.0455,0.0081,0.218,,,,False,False,insufficient_sample,Sample size n=22 < threshold 100; excluded from rankings.
+SC -> CE,SC -> CE,22,6,16,0.2727,0.1315,0.4815,,,,False,False,insufficient_sample,Sample size n=22 < threshold 100; excluded from rankings.
+DF -> SC,DF -> SC,21,4,17,0.1905,0.0767,0.4,,,,False,False,insufficient_sample,Sample size n=21 < threshold 100; excluded from rankings.
+MA -> PE,MA -> PE,21,3,18,0.1429,0.0498,0.3464,,,,False,False,insufficient_sample,Sample size n=21 < threshold 100; excluded from rankings.
+PR -> SE,PR -> SE,21,4,17,0.1905,0.0767,0.4,,,,False,False,insufficient_sample,Sample size n=21 < threshold 100; excluded from rankings.
+RN -> RN,RN -> RN,21,0,21,0.0,0.0,0.1546,,,,False,False,insufficient_sample,Sample size n=21 < threshold 100; excluded from rankings.
+RS -> PA,RS -> PA,21,1,20,0.0476,0.0085,0.2267,,,,False,False,insufficient_sample,Sample size n=21 < threshold 100; excluded from rankings.
+MT -> MG,MT -> MG,20,0,20,0.0,0.0,0.1611,,,,False,False,insufficient_sample,Sample size n=20 < threshold 100; excluded from rankings.
+PR -> RN,PR -> RN,20,3,17,0.15,0.0524,0.3604,,,,False,False,insufficient_sample,Sample size n=20 < threshold 100; excluded from rankings.
+DF -> ES,DF -> ES,19,5,14,0.2632,0.1181,0.4879,,,,False,False,insufficient_sample,Sample size n=19 < threshold 100; excluded from rankings.
+MA -> SC,MA -> SC,19,4,15,0.2105,0.0851,0.4333,,,,False,False,insufficient_sample,Sample size n=19 < threshold 100; excluded from rankings.
+SC -> MA,SC -> MA,19,4,15,0.2105,0.0851,0.4333,,,,False,False,insufficient_sample,Sample size n=19 < threshold 100; excluded from rankings.
+SC -> PA,SC -> PA,19,2,17,0.1053,0.0294,0.3139,,,,False,False,insufficient_sample,Sample size n=19 < threshold 100; excluded from rankings.
+SC -> PI,SC -> PI,19,3,16,0.1579,0.0552,0.3757,,,,False,False,insufficient_sample,Sample size n=19 < threshold 100; excluded from rankings.
+ES -> RS,ES -> RS,18,2,16,0.1111,0.031,0.328,,,,False,False,insufficient_sample,Sample size n=18 < threshold 100; excluded from rankings.
+MS -> SP,MS -> SP,18,1,17,0.0556,0.0099,0.2576,,,,False,False,insufficient_sample,Sample size n=18 < threshold 100; excluded from rankings.
+PR -> RO,PR -> RO,18,0,18,0.0,0.0,0.1759,,,,False,False,insufficient_sample,Sample size n=18 < threshold 100; excluded from rankings.
+RJ -> SE,RJ -> SE,18,3,15,0.1667,0.0584,0.3922,,,,False,False,insufficient_sample,Sample size n=18 < threshold 100; excluded from rankings.
+SC -> PB,SC -> PB,18,3,15,0.1667,0.0584,0.3922,,,,False,False,insufficient_sample,Sample size n=18 < threshold 100; excluded from rankings.
+MA -> RS,MA -> RS,17,2,15,0.1176,0.0329,0.3434,,,,False,False,insufficient_sample,Sample size n=17 < threshold 100; excluded from rankings.
+PE -> CE,PE -> CE,17,1,16,0.0588,0.0105,0.2698,,,,False,False,insufficient_sample,Sample size n=17 < threshold 100; excluded from rankings.
+PE -> ES,PE -> ES,17,0,17,0.0,0.0,0.1843,,,,False,False,insufficient_sample,Sample size n=17 < threshold 100; excluded from rankings.
+RS -> PE,RS -> PE,17,3,14,0.1765,0.0619,0.4103,,,,False,False,insufficient_sample,Sample size n=17 < threshold 100; excluded from rankings.
+BA -> DF,BA -> DF,16,0,16,0.0,0.0,0.1936,,,,False,False,insufficient_sample,Sample size n=16 < threshold 100; excluded from rankings.
+BA -> MA,BA -> MA,16,1,15,0.0625,0.0111,0.2833,,,,False,False,insufficient_sample,Sample size n=16 < threshold 100; excluded from rankings.
+MA -> GO,MA -> GO,16,6,10,0.375,0.1848,0.6136,,,,False,False,insufficient_sample,Sample size n=16 < threshold 100; excluded from rankings.
+MG -> TO,MG -> TO,16,2,14,0.125,0.035,0.3602,,,,False,False,insufficient_sample,Sample size n=16 < threshold 100; excluded from rankings.
+RS -> MS,RS -> MS,16,0,16,0.0,0.0,0.1936,,,,False,False,insufficient_sample,Sample size n=16 < threshold 100; excluded from rankings.
+ES -> PR,ES -> PR,15,0,15,0.0,0.0,0.2039,,,,False,False,insufficient_sample,Sample size n=15 < threshold 100; excluded from rankings.
+PE -> DF,PE -> DF,15,1,14,0.0667,0.0119,0.2982,,,,False,False,insufficient_sample,Sample size n=15 < threshold 100; excluded from rankings.
+PR -> TO,PR -> TO,15,3,12,0.2,0.0705,0.4519,,,,False,False,insufficient_sample,Sample size n=15 < threshold 100; excluded from rankings.
+SC -> SE,SC -> SE,15,1,14,0.0667,0.0119,0.2982,,,,False,False,insufficient_sample,Sample size n=15 < threshold 100; excluded from rankings.
+BA -> CE,BA -> CE,14,2,12,0.1429,0.0401,0.3994,,,,False,False,insufficient_sample,Sample size n=14 < threshold 100; excluded from rankings.
+MA -> MA,MA -> MA,14,6,8,0.4286,0.2138,0.6741,,,,False,False,insufficient_sample,Sample size n=14 < threshold 100; excluded from rankings.
+MG -> RO,MG -> RO,14,0,14,0.0,0.0,0.2153,,,,False,False,insufficient_sample,Sample size n=14 < threshold 100; excluded from rankings.
+RS -> MA,RS -> MA,14,4,10,0.2857,0.1172,0.5465,,,,False,False,insufficient_sample,Sample size n=14 < threshold 100; excluded from rankings.
+SC -> RN,SC -> RN,14,1,13,0.0714,0.0127,0.3147,,,,False,False,insufficient_sample,Sample size n=14 < threshold 100; excluded from rankings.
+BA -> SC,BA -> SC,13,1,12,0.0769,0.0137,0.3331,,,,False,False,insufficient_sample,Sample size n=13 < threshold 100; excluded from rankings.
+DF -> CE,DF -> CE,13,4,9,0.3077,0.1268,0.5763,,,,False,False,insufficient_sample,Sample size n=13 < threshold 100; excluded from rankings.
+MA -> ES,MA -> ES,13,7,6,0.5385,0.2914,0.7679,,,,False,False,insufficient_sample,Sample size n=13 < threshold 100; excluded from rankings.
+MG -> AM,MG -> AM,13,1,12,0.0769,0.0137,0.3331,,,,False,False,insufficient_sample,Sample size n=13 < threshold 100; excluded from rankings.
+MT -> RJ,MT -> RJ,13,1,12,0.0769,0.0137,0.3331,,,,False,False,insufficient_sample,Sample size n=13 < threshold 100; excluded from rankings.
+PE -> RS,PE -> RS,13,2,11,0.1538,0.0433,0.4223,,,,False,False,insufficient_sample,Sample size n=13 < threshold 100; excluded from rankings.
+RJ -> AL,RJ -> AL,13,2,11,0.1538,0.0433,0.4223,,,,False,False,insufficient_sample,Sample size n=13 < threshold 100; excluded from rankings.
+RJ -> RO,RJ -> RO,13,2,11,0.1538,0.0433,0.4223,,,,False,False,insufficient_sample,Sample size n=13 < threshold 100; excluded from rankings.
+RJ -> TO,RJ -> TO,13,1,12,0.0769,0.0137,0.3331,,,,False,False,insufficient_sample,Sample size n=13 < threshold 100; excluded from rankings.
+ES -> SC,ES -> SC,12,1,11,0.0833,0.0149,0.3539,,,,False,False,insufficient_sample,Sample size n=12 < threshold 100; excluded from rankings.
+GO -> CE,GO -> CE,12,0,12,0.0,0.0,0.2425,,,,False,False,insufficient_sample,Sample size n=12 < threshold 100; excluded from rankings.
+PE -> GO,PE -> GO,12,0,12,0.0,0.0,0.2425,,,,False,False,insufficient_sample,Sample size n=12 < threshold 100; excluded from rankings.
+RS -> CE,RS -> CE,12,2,10,0.1667,0.047,0.448,,,,False,False,insufficient_sample,Sample size n=12 < threshold 100; excluded from rankings.
+BA -> ES,BA -> ES,11,0,11,0.0,0.0,0.2588,,,,False,False,insufficient_sample,Sample size n=11 < threshold 100; excluded from rankings.
+DF -> PA,DF -> PA,11,0,11,0.0,0.0,0.2588,,,,False,False,insufficient_sample,Sample size n=11 < threshold 100; excluded from rankings.
+GO -> RS,GO -> RS,11,1,10,0.0909,0.0162,0.3774,,,,False,False,insufficient_sample,Sample size n=11 < threshold 100; excluded from rankings.
+PR -> AM,PR -> AM,11,0,11,0.0,0.0,0.2588,,,,False,False,insufficient_sample,Sample size n=11 < threshold 100; excluded from rankings.
+RS -> PI,RS -> PI,11,0,11,0.0,0.0,0.2588,,,,False,False,insufficient_sample,Sample size n=11 < threshold 100; excluded from rankings.
+SC -> AL,SC -> AL,11,0,11,0.0,0.0,0.2588,,,,False,False,insufficient_sample,Sample size n=11 < threshold 100; excluded from rankings.
+SC -> TO,SC -> TO,11,1,10,0.0909,0.0162,0.3774,,,,False,False,insufficient_sample,Sample size n=11 < threshold 100; excluded from rankings.
+BA -> PB,BA -> PB,10,1,9,0.1,0.0179,0.4042,,,,False,False,insufficient_sample,Sample size n=10 < threshold 100; excluded from rankings.
+BA -> PR,BA -> PR,10,1,9,0.1,0.0179,0.4042,,,,False,False,insufficient_sample,Sample size n=10 < threshold 100; excluded from rankings.
+CE -> RJ,CE -> RJ,10,1,9,0.1,0.0179,0.4042,,,,False,False,insufficient_sample,Sample size n=10 < threshold 100; excluded from rankings.
+DF -> MT,DF -> MT,10,0,10,0.0,0.0,0.2775,,,,False,False,insufficient_sample,Sample size n=10 < threshold 100; excluded from rankings.
+DF -> PE,DF -> PE,10,0,10,0.0,0.0,0.2775,,,,False,False,insufficient_sample,Sample size n=10 < threshold 100; excluded from rankings.
+GO -> PA,GO -> PA,10,0,10,0.0,0.0,0.2775,,,,False,False,insufficient_sample,Sample size n=10 < threshold 100; excluded from rankings.
+GO -> PE,GO -> PE,10,2,8,0.2,0.0567,0.5098,,,,False,False,insufficient_sample,Sample size n=10 < threshold 100; excluded from rankings.
+GO -> SC,GO -> SC,10,1,9,0.1,0.0179,0.4042,,,,False,False,insufficient_sample,Sample size n=10 < threshold 100; excluded from rankings.
+MA -> BA,MA -> BA,10,4,6,0.4,0.1682,0.6873,,,,False,False,insufficient_sample,Sample size n=10 < threshold 100; excluded from rankings.
+MG -> AC,MG -> AC,10,0,10,0.0,0.0,0.2775,,,,False,False,insufficient_sample,Sample size n=10 < threshold 100; excluded from rankings.
+MT -> GO,MT -> GO,10,0,10,0.0,0.0,0.2775,,,,False,False,insufficient_sample,Sample size n=10 < threshold 100; excluded from rankings.
+RS -> AL,RS -> AL,10,0,10,0.0,0.0,0.2775,,,,False,False,insufficient_sample,Sample size n=10 < threshold 100; excluded from rankings.
+RS -> RO,RS -> RO,10,0,10,0.0,0.0,0.2775,,,,False,False,insufficient_sample,Sample size n=10 < threshold 100; excluded from rankings.
+BA -> AL,BA -> AL,9,0,9,0.0,0.0,0.2991,,,,False,False,insufficient_sample,Sample size n=9 < threshold 100; excluded from rankings.
+BA -> PI,BA -> PI,9,1,8,0.1111,0.0199,0.435,,,,False,False,insufficient_sample,Sample size n=9 < threshold 100; excluded from rankings.
+BA -> RN,BA -> RN,9,2,7,0.2222,0.0632,0.5474,,,,False,False,insufficient_sample,Sample size n=9 < threshold 100; excluded from rankings.
+BA -> SE,BA -> SE,9,0,9,0.0,0.0,0.2991,,,,False,False,insufficient_sample,Sample size n=9 < threshold 100; excluded from rankings.
+CE -> CE,CE -> CE,9,0,9,0.0,0.0,0.2991,,,,False,False,insufficient_sample,Sample size n=9 < threshold 100; excluded from rankings.
+GO -> MA,GO -> MA,9,0,9,0.0,0.0,0.2991,,,,False,False,insufficient_sample,Sample size n=9 < threshold 100; excluded from rankings.
+GO -> MT,GO -> MT,9,0,9,0.0,0.0,0.2991,,,,False,False,insufficient_sample,Sample size n=9 < threshold 100; excluded from rankings.
+GO -> PR,GO -> PR,9,1,8,0.1111,0.0199,0.435,,,,False,False,insufficient_sample,Sample size n=9 < threshold 100; excluded from rankings.
+MA -> CE,MA -> CE,9,1,8,0.1111,0.0199,0.435,,,,False,False,insufficient_sample,Sample size n=9 < threshold 100; excluded from rankings.
+MA -> PR,MA -> PR,9,3,6,0.3333,0.1206,0.6458,,,,False,False,insufficient_sample,Sample size n=9 < threshold 100; excluded from rankings.
+MS -> RJ,MS -> RJ,9,0,9,0.0,0.0,0.2991,,,,False,False,insufficient_sample,Sample size n=9 < threshold 100; excluded from rankings.
+PB -> RJ,PB -> RJ,9,1,8,0.1111,0.0199,0.435,,,,False,False,insufficient_sample,Sample size n=9 < threshold 100; excluded from rankings.
+PE -> AL,PE -> AL,9,1,8,0.1111,0.0199,0.435,,,,False,False,insufficient_sample,Sample size n=9 < threshold 100; excluded from rankings.
+PE -> PR,PE -> PR,9,1,8,0.1111,0.0199,0.435,,,,False,False,insufficient_sample,Sample size n=9 < threshold 100; excluded from rankings.
+PE -> SC,PE -> SC,9,3,6,0.3333,0.1206,0.6458,,,,False,False,insufficient_sample,Sample size n=9 < threshold 100; excluded from rankings.
+SC -> RO,SC -> RO,9,0,9,0.0,0.0,0.2991,,,,False,False,insufficient_sample,Sample size n=9 < threshold 100; excluded from rankings.
+BA -> GO,BA -> GO,8,0,8,0.0,0.0,0.3244,,,,False,False,insufficient_sample,Sample size n=8 < threshold 100; excluded from rankings.
+BA -> PA,BA -> PA,8,1,7,0.125,0.0224,0.4709,,,,False,False,insufficient_sample,Sample size n=8 < threshold 100; excluded from rankings.
+DF -> MA,DF -> MA,8,0,8,0.0,0.0,0.3244,,,,False,False,insufficient_sample,Sample size n=8 < threshold 100; excluded from rankings.
+DF -> PB,DF -> PB,8,2,6,0.25,0.0715,0.5907,,,,False,False,insufficient_sample,Sample size n=8 < threshold 100; excluded from rankings.
+DF -> PI,DF -> PI,8,2,6,0.25,0.0715,0.5907,,,,False,False,insufficient_sample,Sample size n=8 < threshold 100; excluded from rankings.
+GO -> BA,GO -> BA,8,0,8,0.0,0.0,0.3244,,,,False,False,insufficient_sample,Sample size n=8 < threshold 100; excluded from rankings.
+GO -> MS,GO -> MS,8,0,8,0.0,0.0,0.3244,,,,False,False,insufficient_sample,Sample size n=8 < threshold 100; excluded from rankings.
+MT -> PR,MT -> PR,8,0,8,0.0,0.0,0.3244,,,,False,False,insufficient_sample,Sample size n=8 < threshold 100; excluded from rankings.
+PE -> PB,PE -> PB,8,0,8,0.0,0.0,0.3244,,,,False,False,insufficient_sample,Sample size n=8 < threshold 100; excluded from rankings.
+PE -> PI,PE -> PI,8,2,6,0.25,0.0715,0.5907,,,,False,False,insufficient_sample,Sample size n=8 < threshold 100; excluded from rankings.
+RJ -> AM,RJ -> AM,8,0,8,0.0,0.0,0.3244,,,,False,False,insufficient_sample,Sample size n=8 < threshold 100; excluded from rankings.
+RS -> PB,RS -> PB,8,0,8,0.0,0.0,0.3244,,,,False,False,insufficient_sample,Sample size n=8 < threshold 100; excluded from rankings.
+RS -> RN,RS -> RN,8,0,8,0.0,0.0,0.3244,,,,False,False,insufficient_sample,Sample size n=8 < threshold 100; excluded from rankings.
+RS -> SE,RS -> SE,8,1,7,0.125,0.0224,0.4709,,,,False,False,insufficient_sample,Sample size n=8 < threshold 100; excluded from rankings.
+CE -> PE,CE -> PE,7,2,5,0.2857,0.0822,0.6411,,,,False,False,insufficient_sample,Sample size n=7 < threshold 100; excluded from rankings.
+DF -> MS,DF -> MS,7,0,7,0.0,0.0,0.3543,,,,False,False,insufficient_sample,Sample size n=7 < threshold 100; excluded from rankings.
+ES -> ES,ES -> ES,7,2,5,0.2857,0.0822,0.6411,,,,False,False,insufficient_sample,Sample size n=7 < threshold 100; excluded from rankings.
+GO -> PB,GO -> PB,7,1,6,0.1429,0.0257,0.5131,,,,False,False,insufficient_sample,Sample size n=7 < threshold 100; excluded from rankings.
+PB -> SP,PB -> SP,7,0,7,0.0,0.0,0.3543,,,,False,False,insufficient_sample,Sample size n=7 < threshold 100; excluded from rankings.
+PE -> SE,PE -> SE,7,0,7,0.0,0.0,0.3543,,,,False,False,insufficient_sample,Sample size n=7 < threshold 100; excluded from rankings.
+DF -> RN,DF -> RN,6,2,4,0.3333,0.0968,0.7,,,,False,False,insufficient_sample,Sample size n=6 < threshold 100; excluded from rankings.
+ES -> MT,ES -> MT,6,0,6,0.0,0.0,0.3903,,,,False,False,insufficient_sample,Sample size n=6 < threshold 100; excluded from rankings.
+ES -> PE,ES -> PE,6,0,6,0.0,0.0,0.3903,,,,False,False,insufficient_sample,Sample size n=6 < threshold 100; excluded from rankings.
+GO -> AL,GO -> AL,6,0,6,0.0,0.0,0.3903,,,,False,False,insufficient_sample,Sample size n=6 < threshold 100; excluded from rankings.
+MT -> DF,MT -> DF,6,0,6,0.0,0.0,0.3903,,,,False,False,insufficient_sample,Sample size n=6 < threshold 100; excluded from rankings.
+MT -> MT,MT -> MT,6,0,6,0.0,0.0,0.3903,,,,False,False,insufficient_sample,Sample size n=6 < threshold 100; excluded from rankings.
+MT -> PE,MT -> PE,6,3,3,0.5,0.1876,0.8124,,,,False,False,insufficient_sample,Sample size n=6 < threshold 100; excluded from rankings.
+MT -> RS,MT -> RS,6,0,6,0.0,0.0,0.3903,,,,False,False,insufficient_sample,Sample size n=6 < threshold 100; excluded from rankings.
+PA -> SP,PA -> SP,6,1,5,0.1667,0.0301,0.5635,,,,False,False,insufficient_sample,Sample size n=6 < threshold 100; excluded from rankings.
+RO -> SP,RO -> SP,6,0,6,0.0,0.0,0.3903,,,,False,False,insufficient_sample,Sample size n=6 < threshold 100; excluded from rankings.
+BA -> MT,BA -> MT,5,0,5,0.0,0.0,0.4345,,,,False,False,insufficient_sample,Sample size n=5 < threshold 100; excluded from rankings.
+DF -> TO,DF -> TO,5,2,3,0.4,0.1176,0.7693,,,,False,False,insufficient_sample,Sample size n=5 < threshold 100; excluded from rankings.
+GO -> ES,GO -> ES,5,0,5,0.0,0.0,0.4345,,,,False,False,insufficient_sample,Sample size n=5 < threshold 100; excluded from rankings.
+GO -> TO,GO -> TO,5,0,5,0.0,0.0,0.4345,,,,False,False,insufficient_sample,Sample size n=5 < threshold 100; excluded from rankings.
+MA -> PA,MA -> PA,5,1,4,0.2,0.0362,0.6245,,,,False,False,insufficient_sample,Sample size n=5 < threshold 100; excluded from rankings.
+MA -> PI,MA -> PI,5,1,4,0.2,0.0362,0.6245,,,,False,False,insufficient_sample,Sample size n=5 < threshold 100; excluded from rankings.
+MA -> SE,MA -> SE,5,3,2,0.6,0.2307,0.8824,,,,False,False,insufficient_sample,Sample size n=5 < threshold 100; excluded from rankings.
+MT -> MS,MT -> MS,5,0,5,0.0,0.0,0.4345,,,,False,False,insufficient_sample,Sample size n=5 < threshold 100; excluded from rankings.
+MT -> SC,MT -> SC,5,0,5,0.0,0.0,0.4345,,,,False,False,insufficient_sample,Sample size n=5 < threshold 100; excluded from rankings.
+PE -> MA,PE -> MA,5,0,5,0.0,0.0,0.4345,,,,False,False,insufficient_sample,Sample size n=5 < threshold 100; excluded from rankings.
+PE -> PA,PE -> PA,5,0,5,0.0,0.0,0.4345,,,,False,False,insufficient_sample,Sample size n=5 < threshold 100; excluded from rankings.
+PR -> RR,PR -> RR,5,0,5,0.0,0.0,0.4345,,,,False,False,insufficient_sample,Sample size n=5 < threshold 100; excluded from rankings.
+RN -> BA,RN -> BA,5,1,4,0.2,0.0362,0.6245,,,,False,False,insufficient_sample,Sample size n=5 < threshold 100; excluded from rankings.
+RN -> SP,RN -> SP,5,0,5,0.0,0.0,0.4345,,,,False,False,insufficient_sample,Sample size n=5 < threshold 100; excluded from rankings.
+RS -> AM,RS -> AM,5,0,5,0.0,0.0,0.4345,,,,False,False,insufficient_sample,Sample size n=5 < threshold 100; excluded from rankings.
+CE -> PR,CE -> PR,4,0,4,0.0,0.0,0.4899,,,,False,False,insufficient_sample,Sample size n=4 < threshold 100; excluded from rankings.
+DF -> AL,DF -> AL,4,0,4,0.0,0.0,0.4899,,,,False,False,insufficient_sample,Sample size n=4 < threshold 100; excluded from rankings.
+MA -> AL,MA -> AL,4,3,1,0.75,0.3006,0.9544,,,,False,False,insufficient_sample,Sample size n=4 < threshold 100; excluded from rankings.
+MA -> MT,MA -> MT,4,1,3,0.25,0.0456,0.6994,,,,False,False,insufficient_sample,Sample size n=4 < threshold 100; excluded from rankings.
+MA -> PB,MA -> PB,4,1,3,0.25,0.0456,0.6994,,,,False,False,insufficient_sample,Sample size n=4 < threshold 100; excluded from rankings.
+MS -> DF,MS -> DF,4,0,4,0.0,0.0,0.4899,,,,False,False,insufficient_sample,Sample size n=4 < threshold 100; excluded from rankings.
+MS -> MG,MS -> MG,4,0,4,0.0,0.0,0.4899,,,,False,False,insufficient_sample,Sample size n=4 < threshold 100; excluded from rankings.
+MT -> BA,MT -> BA,4,0,4,0.0,0.0,0.4899,,,,False,False,insufficient_sample,Sample size n=4 < threshold 100; excluded from rankings.
+PE -> RN,PE -> RN,4,0,4,0.0,0.0,0.4899,,,,False,False,insufficient_sample,Sample size n=4 < threshold 100; excluded from rankings.
+RN -> PR,RN -> PR,4,1,3,0.25,0.0456,0.6994,,,,False,False,insufficient_sample,Sample size n=4 < threshold 100; excluded from rankings.
+RN -> RS,RN -> RS,4,2,2,0.5,0.15,0.85,,,,False,False,insufficient_sample,Sample size n=4 < threshold 100; excluded from rankings.
+RS -> TO,RS -> TO,4,0,4,0.0,0.0,0.4899,,,,False,False,insufficient_sample,Sample size n=4 < threshold 100; excluded from rankings.
+SC -> AC,SC -> AC,4,0,4,0.0,0.0,0.4899,,,,False,False,insufficient_sample,Sample size n=4 < threshold 100; excluded from rankings.
+SC -> AM,SC -> AM,4,0,4,0.0,0.0,0.4899,,,,False,False,insufficient_sample,Sample size n=4 < threshold 100; excluded from rankings.
+SC -> AP,SC -> AP,4,0,4,0.0,0.0,0.4899,,,,False,False,insufficient_sample,Sample size n=4 < threshold 100; excluded from rankings.
+CE -> BA,CE -> BA,3,1,2,0.3333,0.0615,0.7923,,,,False,False,insufficient_sample,Sample size n=3 < threshold 100; excluded from rankings.
+CE -> ES,CE -> ES,3,0,3,0.0,0.0,0.5615,,,,False,False,insufficient_sample,Sample size n=3 < threshold 100; excluded from rankings.
+CE -> MG,CE -> MG,3,0,3,0.0,0.0,0.5615,,,,False,False,insufficient_sample,Sample size n=3 < threshold 100; excluded from rankings.
+CE -> PA,CE -> PA,3,1,2,0.3333,0.0615,0.7923,,,,False,False,insufficient_sample,Sample size n=3 < threshold 100; excluded from rankings.
+CE -> PI,CE -> PI,3,1,2,0.3333,0.0615,0.7923,,,,False,False,insufficient_sample,Sample size n=3 < threshold 100; excluded from rankings.
+CE -> SE,CE -> SE,3,0,3,0.0,0.0,0.5615,,,,False,False,insufficient_sample,Sample size n=3 < threshold 100; excluded from rankings.
+DF -> SE,DF -> SE,3,1,2,0.3333,0.0615,0.7923,,,,False,False,insufficient_sample,Sample size n=3 < threshold 100; excluded from rankings.
+ES -> CE,ES -> CE,3,0,3,0.0,0.0,0.5615,,,,False,False,insufficient_sample,Sample size n=3 < threshold 100; excluded from rankings.
+ES -> GO,ES -> GO,3,0,3,0.0,0.0,0.5615,,,,False,False,insufficient_sample,Sample size n=3 < threshold 100; excluded from rankings.
+ES -> PA,ES -> PA,3,1,2,0.3333,0.0615,0.7923,,,,False,False,insufficient_sample,Sample size n=3 < threshold 100; excluded from rankings.
+MA -> MS,MA -> MS,3,0,3,0.0,0.0,0.5615,,,,False,False,insufficient_sample,Sample size n=3 < threshold 100; excluded from rankings.
+MA -> RN,MA -> RN,3,0,3,0.0,0.0,0.5615,,,,False,False,insufficient_sample,Sample size n=3 < threshold 100; excluded from rankings.
+MG -> AP,MG -> AP,3,0,3,0.0,0.0,0.5615,,,,False,False,insufficient_sample,Sample size n=3 < threshold 100; excluded from rankings.
+MS -> BA,MS -> BA,3,2,1,0.6667,0.2077,0.9385,,,,False,False,insufficient_sample,Sample size n=3 < threshold 100; excluded from rankings.
+MS -> PR,MS -> PR,3,0,3,0.0,0.0,0.5615,,,,False,False,insufficient_sample,Sample size n=3 < threshold 100; excluded from rankings.
+MT -> MA,MT -> MA,3,0,3,0.0,0.0,0.5615,,,,False,False,insufficient_sample,Sample size n=3 < threshold 100; excluded from rankings.
+MT -> PA,MT -> PA,3,0,3,0.0,0.0,0.5615,,,,False,False,insufficient_sample,Sample size n=3 < threshold 100; excluded from rankings.
+PE -> RO,PE -> RO,3,0,3,0.0,0.0,0.5615,,,,False,False,insufficient_sample,Sample size n=3 < threshold 100; excluded from rankings.
+RN -> CE,RN -> CE,3,1,2,0.3333,0.0615,0.7923,,,,False,False,insufficient_sample,Sample size n=3 < threshold 100; excluded from rankings.
+RS -> AP,RS -> AP,3,0,3,0.0,0.0,0.5615,,,,False,False,insufficient_sample,Sample size n=3 < threshold 100; excluded from rankings.
+BA -> AP,BA -> AP,2,0,2,0.0,0.0,0.6576,,,,False,False,insufficient_sample,Sample size n=2 < threshold 100; excluded from rankings.
+BA -> MS,BA -> MS,2,0,2,0.0,0.0,0.6576,,,,False,False,insufficient_sample,Sample size n=2 < threshold 100; excluded from rankings.
+BA -> RO,BA -> RO,2,0,2,0.0,0.0,0.6576,,,,False,False,insufficient_sample,Sample size n=2 < threshold 100; excluded from rankings.
+BA -> TO,BA -> TO,2,0,2,0.0,0.0,0.6576,,,,False,False,insufficient_sample,Sample size n=2 < threshold 100; excluded from rankings.
+CE -> AL,CE -> AL,2,0,2,0.0,0.0,0.6576,,,,False,False,insufficient_sample,Sample size n=2 < threshold 100; excluded from rankings.
+CE -> MA,CE -> MA,2,0,2,0.0,0.0,0.6576,,,,False,False,insufficient_sample,Sample size n=2 < threshold 100; excluded from rankings.
+CE -> MT,CE -> MT,2,0,2,0.0,0.0,0.6576,,,,False,False,insufficient_sample,Sample size n=2 < threshold 100; excluded from rankings.
+CE -> SC,CE -> SC,2,0,2,0.0,0.0,0.6576,,,,False,False,insufficient_sample,Sample size n=2 < threshold 100; excluded from rankings.
+ES -> MA,ES -> MA,2,0,2,0.0,0.0,0.6576,,,,False,False,insufficient_sample,Sample size n=2 < threshold 100; excluded from rankings.
+ES -> PI,ES -> PI,2,0,2,0.0,0.0,0.6576,,,,False,False,insufficient_sample,Sample size n=2 < threshold 100; excluded from rankings.
+ES -> RN,ES -> RN,2,0,2,0.0,0.0,0.6576,,,,False,False,insufficient_sample,Sample size n=2 < threshold 100; excluded from rankings.
+ES -> TO,ES -> TO,2,0,2,0.0,0.0,0.6576,,,,False,False,insufficient_sample,Sample size n=2 < threshold 100; excluded from rankings.
+GO -> AM,GO -> AM,2,0,2,0.0,0.0,0.6576,,,,False,False,insufficient_sample,Sample size n=2 < threshold 100; excluded from rankings.
+GO -> PI,GO -> PI,2,0,2,0.0,0.0,0.6576,,,,False,False,insufficient_sample,Sample size n=2 < threshold 100; excluded from rankings.
+MA -> TO,MA -> TO,2,1,1,0.5,0.0945,0.9055,,,,False,False,insufficient_sample,Sample size n=2 < threshold 100; excluded from rankings.
+MG -> RR,MG -> RR,2,0,2,0.0,0.0,0.6576,,,,False,False,insufficient_sample,Sample size n=2 < threshold 100; excluded from rankings.
+MS -> MT,MS -> MT,2,1,1,0.5,0.0945,0.9055,,,,False,False,insufficient_sample,Sample size n=2 < threshold 100; excluded from rankings.
+MT -> CE,MT -> CE,2,1,1,0.5,0.0945,0.9055,,,,False,False,insufficient_sample,Sample size n=2 < threshold 100; excluded from rankings.
+MT -> ES,MT -> ES,2,0,2,0.0,0.0,0.6576,,,,False,False,insufficient_sample,Sample size n=2 < threshold 100; excluded from rankings.
+MT -> PB,MT -> PB,2,0,2,0.0,0.0,0.6576,,,,False,False,insufficient_sample,Sample size n=2 < threshold 100; excluded from rankings.
+MT -> RO,MT -> RO,2,0,2,0.0,0.0,0.6576,,,,False,False,insufficient_sample,Sample size n=2 < threshold 100; excluded from rankings.
+PB -> BA,PB -> BA,2,0,2,0.0,0.0,0.6576,,,,False,False,insufficient_sample,Sample size n=2 < threshold 100; excluded from rankings.
+PB -> CE,PB -> CE,2,0,2,0.0,0.0,0.6576,,,,False,False,insufficient_sample,Sample size n=2 < threshold 100; excluded from rankings.
+PB -> MG,PB -> MG,2,0,2,0.0,0.0,0.6576,,,,False,False,insufficient_sample,Sample size n=2 < threshold 100; excluded from rankings.
+PB -> PE,PB -> PE,2,0,2,0.0,0.0,0.6576,,,,False,False,insufficient_sample,Sample size n=2 < threshold 100; excluded from rankings.
+PE -> MS,PE -> MS,2,0,2,0.0,0.0,0.6576,,,,False,False,insufficient_sample,Sample size n=2 < threshold 100; excluded from rankings.
+PI -> MG,PI -> MG,2,0,2,0.0,0.0,0.6576,,,,False,False,insufficient_sample,Sample size n=2 < threshold 100; excluded from rankings.
+PI -> SP,PI -> SP,2,0,2,0.0,0.0,0.6576,,,,False,False,insufficient_sample,Sample size n=2 < threshold 100; excluded from rankings.
+PR -> AP,PR -> AP,2,0,2,0.0,0.0,0.6576,,,,False,False,insufficient_sample,Sample size n=2 < threshold 100; excluded from rankings.
+RN -> PB,RN -> PB,2,0,2,0.0,0.0,0.6576,,,,False,False,insufficient_sample,Sample size n=2 < threshold 100; excluded from rankings.
+RN -> RJ,RN -> RJ,2,0,2,0.0,0.0,0.6576,,,,False,False,insufficient_sample,Sample size n=2 < threshold 100; excluded from rankings.
+RO -> RJ,RO -> RJ,2,0,2,0.0,0.0,0.6576,,,,False,False,insufficient_sample,Sample size n=2 < threshold 100; excluded from rankings.
+RS -> AC,RS -> AC,2,0,2,0.0,0.0,0.6576,,,,False,False,insufficient_sample,Sample size n=2 < threshold 100; excluded from rankings.
+SE -> SP,SE -> SP,2,0,2,0.0,0.0,0.6576,,,,False,False,insufficient_sample,Sample size n=2 < threshold 100; excluded from rankings.
+AM -> AL,AM -> AL,1,1,0,1.0,0.2065,1.0,,,,False,False,insufficient_sample,Sample size n=1 < threshold 100; excluded from rankings.
+AM -> MA,AM -> MA,1,1,0,1.0,0.2065,1.0,,,,False,False,insufficient_sample,Sample size n=1 < threshold 100; excluded from rankings.
+AM -> MG,AM -> MG,1,0,1,0.0,0.0,0.7935,,,,False,False,insufficient_sample,Sample size n=1 < threshold 100; excluded from rankings.
+BA -> AC,BA -> AC,1,1,0,1.0,0.2065,1.0,,,,False,False,insufficient_sample,Sample size n=1 < threshold 100; excluded from rankings.
+BA -> AM,BA -> AM,1,0,1,0.0,0.0,0.7935,,,,False,False,insufficient_sample,Sample size n=1 < threshold 100; excluded from rankings.
+BA -> RR,BA -> RR,1,0,1,0.0,0.0,0.7935,,,,False,False,insufficient_sample,Sample size n=1 < threshold 100; excluded from rankings.
+CE -> AM,CE -> AM,1,1,0,1.0,0.2065,1.0,,,,False,False,insufficient_sample,Sample size n=1 < threshold 100; excluded from rankings.
+CE -> DF,CE -> DF,1,0,1,0.0,0.0,0.7935,,,,False,False,insufficient_sample,Sample size n=1 < threshold 100; excluded from rankings.
+CE -> GO,CE -> GO,1,0,1,0.0,0.0,0.7935,,,,False,False,insufficient_sample,Sample size n=1 < threshold 100; excluded from rankings.
+CE -> MS,CE -> MS,1,0,1,0.0,0.0,0.7935,,,,False,False,insufficient_sample,Sample size n=1 < threshold 100; excluded from rankings.
+CE -> RN,CE -> RN,1,0,1,0.0,0.0,0.7935,,,,False,False,insufficient_sample,Sample size n=1 < threshold 100; excluded from rankings.
+CE -> RO,CE -> RO,1,0,1,0.0,0.0,0.7935,,,,False,False,insufficient_sample,Sample size n=1 < threshold 100; excluded from rankings.
+DF -> AC,DF -> AC,1,0,1,0.0,0.0,0.7935,,,,False,False,insufficient_sample,Sample size n=1 < threshold 100; excluded from rankings.
+ES -> DF,ES -> DF,1,0,1,0.0,0.0,0.7935,,,,False,False,insufficient_sample,Sample size n=1 < threshold 100; excluded from rankings.
+ES -> RO,ES -> RO,1,0,1,0.0,0.0,0.7935,,,,False,False,insufficient_sample,Sample size n=1 < threshold 100; excluded from rankings.
+GO -> AC,GO -> AC,1,0,1,0.0,0.0,0.7935,,,,False,False,insufficient_sample,Sample size n=1 < threshold 100; excluded from rankings.
+GO -> AP,GO -> AP,1,0,1,0.0,0.0,0.7935,,,,False,False,insufficient_sample,Sample size n=1 < threshold 100; excluded from rankings.
+GO -> RN,GO -> RN,1,0,1,0.0,0.0,0.7935,,,,False,False,insufficient_sample,Sample size n=1 < threshold 100; excluded from rankings.
+GO -> RO,GO -> RO,1,0,1,0.0,0.0,0.7935,,,,False,False,insufficient_sample,Sample size n=1 < threshold 100; excluded from rankings.
+MA -> AC,MA -> AC,1,0,1,0.0,0.0,0.7935,,,,False,False,insufficient_sample,Sample size n=1 < threshold 100; excluded from rankings.
+MA -> AM,MA -> AM,1,0,1,0.0,0.0,0.7935,,,,False,False,insufficient_sample,Sample size n=1 < threshold 100; excluded from rankings.
+MA -> AP,MA -> AP,1,0,1,0.0,0.0,0.7935,,,,False,False,insufficient_sample,Sample size n=1 < threshold 100; excluded from rankings.
+MS -> AC,MS -> AC,1,0,1,0.0,0.0,0.7935,,,,False,False,insufficient_sample,Sample size n=1 < threshold 100; excluded from rankings.
+MS -> GO,MS -> GO,1,0,1,0.0,0.0,0.7935,,,,False,False,insufficient_sample,Sample size n=1 < threshold 100; excluded from rankings.
+MS -> RS,MS -> RS,1,0,1,0.0,0.0,0.7935,,,,False,False,insufficient_sample,Sample size n=1 < threshold 100; excluded from rankings.
+MS -> SC,MS -> SC,1,0,1,0.0,0.0,0.7935,,,,False,False,insufficient_sample,Sample size n=1 < threshold 100; excluded from rankings.
+MT -> RN,MT -> RN,1,0,1,0.0,0.0,0.7935,,,,False,False,insufficient_sample,Sample size n=1 < threshold 100; excluded from rankings.
+PA -> MG,PA -> MG,1,0,1,0.0,0.0,0.7935,,,,False,False,insufficient_sample,Sample size n=1 < threshold 100; excluded from rankings.
+PA -> PR,PA -> PR,1,0,1,0.0,0.0,0.7935,,,,False,False,insufficient_sample,Sample size n=1 < threshold 100; excluded from rankings.
+PB -> AL,PB -> AL,1,1,0,1.0,0.2065,1.0,,,,False,False,insufficient_sample,Sample size n=1 < threshold 100; excluded from rankings.
+PB -> DF,PB -> DF,1,0,1,0.0,0.0,0.7935,,,,False,False,insufficient_sample,Sample size n=1 < threshold 100; excluded from rankings.
+PB -> ES,PB -> ES,1,0,1,0.0,0.0,0.7935,,,,False,False,insufficient_sample,Sample size n=1 < threshold 100; excluded from rankings.
+PB -> MA,PB -> MA,1,0,1,0.0,0.0,0.7935,,,,False,False,insufficient_sample,Sample size n=1 < threshold 100; excluded from rankings.
+PB -> MT,PB -> MT,1,0,1,0.0,0.0,0.7935,,,,False,False,insufficient_sample,Sample size n=1 < threshold 100; excluded from rankings.
+PB -> PA,PB -> PA,1,0,1,0.0,0.0,0.7935,,,,False,False,insufficient_sample,Sample size n=1 < threshold 100; excluded from rankings.
+PB -> PB,PB -> PB,1,0,1,0.0,0.0,0.7935,,,,False,False,insufficient_sample,Sample size n=1 < threshold 100; excluded from rankings.
+PB -> RN,PB -> RN,1,0,1,0.0,0.0,0.7935,,,,False,False,insufficient_sample,Sample size n=1 < threshold 100; excluded from rankings.
+PB -> SE,PB -> SE,1,0,1,0.0,0.0,0.7935,,,,False,False,insufficient_sample,Sample size n=1 < threshold 100; excluded from rankings.
+PE -> AP,PE -> AP,1,0,1,0.0,0.0,0.7935,,,,False,False,insufficient_sample,Sample size n=1 < threshold 100; excluded from rankings.
+PE -> MT,PE -> MT,1,0,1,0.0,0.0,0.7935,,,,False,False,insufficient_sample,Sample size n=1 < threshold 100; excluded from rankings.
+PE -> TO,PE -> TO,1,0,1,0.0,0.0,0.7935,,,,False,False,insufficient_sample,Sample size n=1 < threshold 100; excluded from rankings.
+PI -> CE,PI -> CE,1,0,1,0.0,0.0,0.7935,,,,False,False,insufficient_sample,Sample size n=1 < threshold 100; excluded from rankings.
+PI -> MA,PI -> MA,1,0,1,0.0,0.0,0.7935,,,,False,False,insufficient_sample,Sample size n=1 < threshold 100; excluded from rankings.
+PI -> PB,PI -> PB,1,0,1,0.0,0.0,0.7935,,,,False,False,insufficient_sample,Sample size n=1 < threshold 100; excluded from rankings.
+PI -> PE,PI -> PE,1,0,1,0.0,0.0,0.7935,,,,False,False,insufficient_sample,Sample size n=1 < threshold 100; excluded from rankings.
+PI -> PI,PI -> PI,1,0,1,0.0,0.0,0.7935,,,,False,False,insufficient_sample,Sample size n=1 < threshold 100; excluded from rankings.
+PI -> PR,PI -> PR,1,0,1,0.0,0.0,0.7935,,,,False,False,insufficient_sample,Sample size n=1 < threshold 100; excluded from rankings.
+PI -> SC,PI -> SC,1,0,1,0.0,0.0,0.7935,,,,False,False,insufficient_sample,Sample size n=1 < threshold 100; excluded from rankings.
+PR -> AC,PR -> AC,1,0,1,0.0,0.0,0.7935,,,,False,False,insufficient_sample,Sample size n=1 < threshold 100; excluded from rankings.
+RJ -> AC,RJ -> AC,1,0,1,0.0,0.0,0.7935,,,,False,False,insufficient_sample,Sample size n=1 < threshold 100; excluded from rankings.
+RJ -> AP,RJ -> AP,1,0,1,0.0,0.0,0.7935,,,,False,False,insufficient_sample,Sample size n=1 < threshold 100; excluded from rankings.
+RN -> AL,RN -> AL,1,0,1,0.0,0.0,0.7935,,,,False,False,insufficient_sample,Sample size n=1 < threshold 100; excluded from rankings.
+RN -> DF,RN -> DF,1,0,1,0.0,0.0,0.7935,,,,False,False,insufficient_sample,Sample size n=1 < threshold 100; excluded from rankings.
+RN -> MG,RN -> MG,1,0,1,0.0,0.0,0.7935,,,,False,False,insufficient_sample,Sample size n=1 < threshold 100; excluded from rankings.
+RN -> PA,RN -> PA,1,0,1,0.0,0.0,0.7935,,,,False,False,insufficient_sample,Sample size n=1 < threshold 100; excluded from rankings.
+RN -> SC,RN -> SC,1,0,1,0.0,0.0,0.7935,,,,False,False,insufficient_sample,Sample size n=1 < threshold 100; excluded from rankings.
+RO -> BA,RO -> BA,1,0,1,0.0,0.0,0.7935,,,,False,False,insufficient_sample,Sample size n=1 < threshold 100; excluded from rankings.
+RO -> ES,RO -> ES,1,0,1,0.0,0.0,0.7935,,,,False,False,insufficient_sample,Sample size n=1 < threshold 100; excluded from rankings.
+RO -> PR,RO -> PR,1,0,1,0.0,0.0,0.7935,,,,False,False,insufficient_sample,Sample size n=1 < threshold 100; excluded from rankings.
+RO -> RS,RO -> RS,1,0,1,0.0,0.0,0.7935,,,,False,False,insufficient_sample,Sample size n=1 < threshold 100; excluded from rankings.
+RO -> SE,RO -> SE,1,0,1,0.0,0.0,0.7935,,,,False,False,insufficient_sample,Sample size n=1 < threshold 100; excluded from rankings.
+SE -> ES,SE -> ES,1,0,1,0.0,0.0,0.7935,,,,False,False,insufficient_sample,Sample size n=1 < threshold 100; excluded from rankings.
+SE -> GO,SE -> GO,1,0,1,0.0,0.0,0.7935,,,,False,False,insufficient_sample,Sample size n=1 < threshold 100; excluded from rankings.
+SE -> PA,SE -> PA,1,0,1,0.0,0.0,0.7935,,,,False,False,insufficient_sample,Sample size n=1 < threshold 100; excluded from rankings.
+SE -> PR,SE -> PR,1,0,1,0.0,0.0,0.7935,,,,False,False,insufficient_sample,Sample size n=1 < threshold 100; excluded from rankings.
+SE -> RJ,SE -> RJ,1,0,1,0.0,0.0,0.7935,,,,False,False,insufficient_sample,Sample size n=1 < threshold 100; excluded from rankings.

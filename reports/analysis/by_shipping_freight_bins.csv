@@ -1,0 +1,5 @@
+group_key,display_name,n_orders,late_orders,on_time_orders,late_rate,ci_lower,ci_upper,relative_risk,p_value_raw,p_value_adjusted,is_statistically_significant,is_consistently_elevated,status,sample_note
+Very High (> R$50),Very High (> R$50),6071,601,5470,0.099,0.0917,0.1068,1.22,1.5676386377658495e-07,0.0,True,True,sufficient_sample,Sufficient sample
+High (R$25 - R$50),High (R$25 - R$50),16981,1539,15442,0.0906,0.0864,0.095,1.117,6.249763267951634e-07,1e-06,True,True,sufficient_sample,Sufficient sample
+Standard (R$15 - R$25),Standard (R$15 - R$25),42811,3774,39037,0.0882,0.0855,0.0909,1.087,9.83402259367153e-13,0.0,True,False,sufficient_sample,Sufficient sample
+Low (< R$15),Low (< R$15),30607,1912,28695,0.0625,0.0598,0.0652,0.77,2.3725422973561417e-47,0.0,True,False,sufficient_sample,Sufficient sample

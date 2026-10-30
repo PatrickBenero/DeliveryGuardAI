@@ -27,31 +27,29 @@ CSV files in data/raw/
   -> city grouping + sklearn pipeline
   -> models/deliveryguard_model.joblib
   -> Flask create_app()
-       GET  /                 dashboard
+       GET  /                         interactive command dashboard
        GET  /api/health
-       GET  /api/metrics      saved random-holdout metrics (unchanged)
-       GET  /api/comparison   Phase 1 chronological experiment
-       POST /api/predict      order-time JSON -> risk, probability, caveats,
-                              observed facts, suggested actions
+       GET  /api/metrics              saved random-holdout metrics (unchanged)
+       GET  /api/comparison           Phase 1 chronological experiment
+       POST /api/predict              order-time JSON -> risk score & facts
+       GET  /api/analytics/overview   cohort metrics, on-time vs late counts
+       GET  /api/analytics/by-category product category delay rates & CIs
+       GET  /api/analytics/by-region  customer & seller state, corridor lanes
+       GET  /api/analytics/by-shipping order-time shipping proxies
+       GET  /api/analytics/factors    order-time factor rankings (Cramer's V)
+       GET  /api/analytics/recommendations evidence-based operational actions
+       GET  /api/analytics/model-evaluation candidate models & alert budgets
 
 Windows PowerShell (from C:\Users\user\Desktop\DeliveryGuardAI)
 ----------------------------------------------------------------
-# One-time: create venv and install (skip if .venv already works)
-python -m venv .venv
+# One-time: activate existing .venv
 .\.venv\Scripts\Activate.ps1
-python -m pip install -r requirements.txt
 
-# Place Olist CSVs in data\raw\ (see filenames below).
+# Run full automated test suite (30 unit & integration tests)
+python -m pytest -v
 
-# Train the baseline model (overwrites models/deliveryguard_model.joblib
-# and reports/metrics.json — do not run unless you intend to replace them)
-python run_all.py train
-
-# Phase 1 comparison only (does not overwrite the saved baseline)
-python run_all.py compare
-
-# Automated tests
-python -m pytest -q
+# Run acceptance verification gate (programmatically recomputes checks)
+python scripts\verify_requirements.py
 
 # Launch dashboard + API
 python run_all.py api

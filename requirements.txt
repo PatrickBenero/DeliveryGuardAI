@@ -1,11 +1,7 @@
+flask
+scikit-learn
 pandas
 numpy
-scikit-learn
-flask
-flask-cors
-plotly
-matplotlib
-seaborn
 joblib
-pytest
 gunicorn>=21.2.0
+pytest

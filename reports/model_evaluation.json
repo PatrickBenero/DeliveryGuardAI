@@ -1,0 +1,407 @@
+{
+  "split_definition": {
+    "type": "chronological_by_purchase_timestamp",
+    "train_rows": 67529,
+    "val_rows": 9647,
+    "test_rows": 19294,
+    "train_late_rate": 0.0903,
+    "val_late_rate": 0.0735,
+    "test_late_rate": 0.0529,
+    "train_start": "2016-09-15 12:16:38",
+    "train_end": "2018-04-15 20:12:35",
+    "val_start": "2018-04-15 20:17:11",
+    "val_end": "2018-05-26 18:16:57",
+    "test_start": "2018-05-26 18:18:03",
+    "test_end": "2018-08-29 15:00:37"
+  },
+  "saved_baseline_reference": {
+    "metrics_json_precision": 0.1122,
+    "metrics_json_recall": 0.8224,
+    "metrics_json_f1": 0.1975,
+    "metrics_json_pr_auc": 0.2217,
+    "metrics_json_threshold": 0.4,
+    "split_type": "random_stratified_80_20 (optimistic, mixes future orders)"
+  },
+  "model_candidates": {
+    "RandomForest_Baseline": {
+      "model_name": "RandomForest_Baseline",
+      "validation_chosen_threshold": 0.45,
+      "validation_best_f1": 0.1938,
+      "validation_precision": 0.1285,
+      "validation_recall": 0.3935,
+      "test_pr_auc": 0.0487,
+      "test_roc_auc": 0.4527,
+      "test_brier_score": 0.1623,
+      "test_at_chosen_threshold": {
+        "threshold": 0.45,
+        "precision": 0.0439,
+        "recall": 0.1812,
+        "f1": 0.0707,
+        "false_positive_rate": 0.2203,
+        "flagged_orders_count": 4211,
+        "flagged_orders_pct": 0.2183,
+        "confusion_matrix": [
+          [
+            14247,
+            4026
+          ],
+          [
+            836,
+            185
+          ]
+        ]
+      },
+      "test_at_baseline_threshold_040": {
+        "threshold": 0.4,
+        "precision": 0.0431,
+        "recall": 0.2801,
+        "f1": 0.0747,
+        "false_positive_rate": 0.3474,
+        "flagged_orders_count": 6634,
+        "flagged_orders_pct": 0.3438,
+        "confusion_matrix": [
+          [
+            11925,
+            6348
+          ],
+          [
+            735,
+            286
+          ]
+        ]
+      },
+      "alert_budgets": [
+        {
+          "budget_percent": 1.0,
+          "orders_flagged": 192,
+          "min_score_cutoff": 0.5852,
+          "precision": 0.0625,
+          "recall": 0.0118,
+          "lift_over_random": 1.18,
+          "true_positives": 12,
+          "false_positives": 180
+        },
+        {
+          "budget_percent": 5.0,
+          "orders_flagged": 964,
+          "min_score_cutoff": 0.5331,
+          "precision": 0.056,
+          "recall": 0.0529,
+          "lift_over_random": 1.06,
+          "true_positives": 54,
+          "false_positives": 910
+        },
+        {
+          "budget_percent": 10.0,
+          "orders_flagged": 1929,
+          "min_score_cutoff": 0.4975,
+          "precision": 0.0477,
+          "recall": 0.0901,
+          "lift_over_random": 0.9,
+          "true_positives": 92,
+          "false_positives": 1837
+        },
+        {
+          "budget_percent": 20.0,
+          "orders_flagged": 3858,
+          "min_score_cutoff": 0.4566,
+          "precision": 0.0448,
+          "recall": 0.1694,
+          "lift_over_random": 0.85,
+          "true_positives": 173,
+          "false_positives": 3685
+        }
+      ],
+      "calibration_curve": [
+        {
+          "pred": 0.2668,
+          "actual": 0.0645
+        },
+        {
+          "pred": 0.3209,
+          "actual": 0.0643
+        },
+        {
+          "pred": 0.3602,
+          "actual": 0.0464
+        },
+        {
+          "pred": 0.4181,
+          "actual": 0.0446
+        },
+        {
+          "pred": 0.5079,
+          "actual": 0.0448
+        }
+      ]
+    },
+    "LogisticRegression_Balanced": {
+      "model_name": "LogisticRegression_Balanced",
+      "validation_chosen_threshold": 0.6,
+      "validation_best_f1": 0.1927,
+      "validation_precision": 0.1278,
+      "validation_recall": 0.3921,
+      "test_pr_auc": 0.0573,
+      "test_roc_auc": 0.4958,
+      "test_brier_score": 0.2308,
+      "test_at_chosen_threshold": {
+        "threshold": 0.6,
+        "precision": 0.0556,
+        "recall": 0.2135,
+        "f1": 0.0883,
+        "false_positive_rate": 0.2025,
+        "flagged_orders_count": 3919,
+        "flagged_orders_pct": 0.2031,
+        "confusion_matrix": [
+          [
+            14572,
+            3701
+          ],
+          [
+            803,
+            218
+          ]
+        ]
+      },
+      "test_at_baseline_threshold_040": {
+        "threshold": 0.4,
+        "precision": 0.0491,
+        "recall": 0.4927,
+        "f1": 0.0894,
+        "false_positive_rate": 0.5326,
+        "flagged_orders_count": 10236,
+        "flagged_orders_pct": 0.5305,
+        "confusion_matrix": [
+          [
+            8540,
+            9733
+          ],
+          [
+            518,
+            503
+          ]
+        ]
+      },
+      "alert_budgets": [
+        {
+          "budget_percent": 1.0,
+          "orders_flagged": 192,
+          "min_score_cutoff": 0.8448,
+          "precision": 0.1042,
+          "recall": 0.0196,
+          "lift_over_random": 1.97,
+          "true_positives": 20,
+          "false_positives": 172
+        },
+        {
+          "budget_percent": 5.0,
+          "orders_flagged": 964,
+          "min_score_cutoff": 0.7454,
+          "precision": 0.0747,
+          "recall": 0.0705,
+          "lift_over_random": 1.41,
+          "true_positives": 72,
+          "false_positives": 892
+        },
+        {
+          "budget_percent": 10.0,
+          "orders_flagged": 1929,
+          "min_score_cutoff": 0.6873,
+          "precision": 0.0632,
+          "recall": 0.1195,
+          "lift_over_random": 1.2,
+          "true_positives": 122,
+          "false_positives": 1807
+        },
+        {
+          "budget_percent": 20.0,
+          "orders_flagged": 3858,
+          "min_score_cutoff": 0.6028,
+          "precision": 0.0565,
+          "recall": 0.2135,
+          "lift_over_random": 1.07,
+          "true_positives": 218,
+          "false_positives": 3640
+        }
+      ],
+      "calibration_curve": [
+        {
+          "pred": 0.2284,
+          "actual": 0.0466
+        },
+        {
+          "pred": 0.3432,
+          "actual": 0.0689
+        },
+        {
+          "pred": 0.4149,
+          "actual": 0.05
+        },
+        {
+          "pred": 0.5274,
+          "actual": 0.0425
+        },
+        {
+          "pred": 0.7017,
+          "actual": 0.0565
+        }
+      ]
+    },
+    "HistGradientBoosting": {
+      "model_name": "HistGradientBoosting",
+      "validation_chosen_threshold": 0.45,
+      "validation_best_f1": 0.1481,
+      "validation_precision": 0.1099,
+      "validation_recall": 0.2271,
+      "test_pr_auc": 0.0614,
+      "test_roc_auc": 0.5364,
+      "test_brier_score": 0.1076,
+      "test_at_chosen_threshold": {
+        "threshold": 0.45,
+        "precision": 0.072,
+        "recall": 0.0842,
+        "f1": 0.0777,
+        "false_positive_rate": 0.0606,
+        "flagged_orders_count": 1194,
+        "flagged_orders_pct": 0.0619,
+        "confusion_matrix": [
+          [
+            17165,
+            1108
+          ],
+          [
+            935,
+            86
+          ]
+        ]
+      },
+      "test_at_baseline_threshold_040": {
+        "threshold": 0.4,
+        "precision": 0.0642,
+        "recall": 0.1332,
+        "f1": 0.0866,
+        "false_positive_rate": 0.1086,
+        "flagged_orders_count": 2120,
+        "flagged_orders_pct": 0.1099,
+        "confusion_matrix": [
+          [
+            16289,
+            1984
+          ],
+          [
+            885,
+            136
+          ]
+        ]
+      },
+      "alert_budgets": [
+        {
+          "budget_percent": 1.0,
+          "orders_flagged": 192,
+          "min_score_cutoff": 0.5878,
+          "precision": 0.099,
+          "recall": 0.0186,
+          "lift_over_random": 1.87,
+          "true_positives": 19,
+          "false_positives": 173
+        },
+        {
+          "budget_percent": 5.0,
+          "orders_flagged": 964,
+          "min_score_cutoff": 0.4705,
+          "precision": 0.0726,
+          "recall": 0.0686,
+          "lift_over_random": 1.37,
+          "true_positives": 70,
+          "false_positives": 894
+        },
+        {
+          "budget_percent": 10.0,
+          "orders_flagged": 1929,
+          "min_score_cutoff": 0.4079,
+          "precision": 0.0648,
+          "recall": 0.1224,
+          "lift_over_random": 1.22,
+          "true_positives": 125,
+          "false_positives": 1804
+        },
+        {
+          "budget_percent": 20.0,
+          "orders_flagged": 3858,
+          "min_score_cutoff": 0.3494,
+          "precision": 0.0607,
+          "recall": 0.2292,
+          "lift_over_random": 1.15,
+          "true_positives": 234,
+          "false_positives": 3624
+        }
+      ],
+      "calibration_curve": [
+        {
+          "pred": 0.136,
+          "actual": 0.0381
+        },
+        {
+          "pred": 0.2088,
+          "actual": 0.0557
+        },
+        {
+          "pred": 0.2593,
+          "actual": 0.0583
+        },
+        {
+          "pred": 0.3145,
+          "actual": 0.0518
+        },
+        {
+          "pred": 0.4329,
+          "actual": 0.0606
+        }
+      ]
+    }
+  },
+  "trivial_baselines": [
+    {
+      "model_name": "Trivial_Majority_Class",
+      "description": "Always predicts On-Time (0). Never flags any order.",
+      "test_precision": 0.0,
+      "test_recall": 0.0,
+      "test_f1": 0.0,
+      "test_pr_auc": 0.0529,
+      "test_roc_auc": 0.5,
+      "flagged_orders_pct": 0.0
+    },
+    {
+      "model_name": "Trivial_Empirical_Prior_Rate",
+      "description": "Predicts random positive at historical train late rate (9.0%).",
+      "test_precision": 0.0529,
+      "test_recall": 0.0903,
+      "test_f1": 0.0667,
+      "test_pr_auc": 0.0529,
+      "test_roc_auc": 0.5,
+      "flagged_orders_pct": 0.0903
+    }
+  ],
+  "diagnostic_analysis": {
+    "core_finding": "Order-time features alone have limited predictive power for exact arrival delay.",
+    "reasons": [
+      {
+        "issue": "Severe Class Imbalance",
+        "detail": "Test set late delivery prevalence is only 5.3% (94.7% on-time). Rare event prediction without operational transit telemetry creates high false alarm volume."
+      },
+      {
+        "issue": "Temporal Distribution Drift",
+        "detail": "Late delivery rate dropped from 9.0% in training (2016-Q1 2018) down to 5.3% in test (summer 2018), causing threshold miscalibration."
+      },
+      {
+        "issue": "Information Bottleneck at Order Placement",
+        "detail": "True causes of delivery failure (post-order carrier logistics friction, truck driver strikes, depot sortation delays, bad weather) do not exist when the customer clicks 'Buy'."
+      },
+      {
+        "issue": "Post-Order Information Shielding (Zero Leakage)",
+        "detail": "By strictly excluding carrier handover dates, transit updates, and review scores, the model is evaluated on genuine order-time signals only."
+      }
+    ],
+    "verdict_and_decision": "No candidate model achieves a high F1 on held-out forward test data without generating heavy false alarms. In strict compliance with DT-LSC-09, the original Random Forest model is retained as the baseline, and all model risk scores are explicitly marked as EXPERIMENTAL RISK ESTIMATES rather than deterministic guarantees."
+  }
+}

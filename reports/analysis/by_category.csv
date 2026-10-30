@@ -1,0 +1,75 @@
+group_key,display_name,n_orders,late_orders,on_time_orders,late_rate,ci_lower,ci_upper,relative_risk,p_value_raw,p_value_adjusted,is_statistically_significant,is_consistently_elevated,status,sample_note
+audio,audio,344,45,299,0.1308,0.0992,0.1706,1.613,0.0010281829465174988,0.02405,True,True,sufficient_sample,Sufficient sample
+fashion_underwear_beach,fashion_underwear_beach,117,15,102,0.1282,0.0793,0.2008,1.58,0.08969901802223453,0.333168,False,False,sufficient_sample,Sufficient sample
+books_technical,books_technical,255,28,227,0.1098,0.0771,0.1541,1.354,0.11762004781092303,0.37362,False,False,sufficient_sample,Sufficient sample
+home_confort,home_confort,370,38,332,0.1027,0.0757,0.1378,1.266,0.15333824800180224,0.37362,False,False,sufficient_sample,Sufficient sample
+food,food,435,44,391,0.1011,0.0762,0.1331,1.247,0.1483891989573735,0.37362,False,False,sufficient_sample,Sufficient sample
+electronics,electronics,2507,247,2260,0.0985,0.0875,0.1108,1.214,0.0013920457539718495,0.02405,True,True,sufficient_sample,Sufficient sample
+christmas_supplies,christmas_supplies,125,12,113,0.096,0.0558,0.1603,1.183,0.6558331181875463,0.775076,False,False,sufficient_sample,Sufficient sample
+baby,baby,2763,258,2505,0.0934,0.0831,0.1048,1.151,0.01836332794584741,0.106099,False,False,sufficient_sample,Sufficient sample
+office_furniture,office_furniture,1246,115,1131,0.0923,0.0775,0.1096,1.138,0.16104706869779134,0.37362,False,False,sufficient_sample,Sufficient sample
+construction_tools_construction,construction_tools_construction,728,67,661,0.092,0.0731,0.1152,1.134,0.3105527392854899,0.489356,False,False,sufficient_sample,Sufficient sample
+construction_tools_lights,construction_tools_lights,231,21,210,0.0909,0.0602,0.135,1.121,0.6710200220303074,0.775401,False,False,sufficient_sample,Sufficient sample
+health_beauty,health_beauty,8608,774,7834,0.0899,0.0841,0.0961,1.108,0.0018696337037460559,0.02405,True,True,sufficient_sample,Sufficient sample
+unknown,unknown,1359,122,1237,0.0898,0.0757,0.1061,1.107,0.2601695961169819,0.452866,False,False,sufficient_sample,Sufficient sample
+musical_instruments,musical_instruments,607,54,553,0.089,0.0688,0.1143,1.097,0.5254290985528927,0.683058,False,False,sufficient_sample,Sufficient sample
+bed_bath_table,bed_bath_table,9167,811,8356,0.0885,0.0828,0.0945,1.091,0.007192319100568898,0.04675,True,False,sufficient_sample,Sufficient sample
+auto,auto,3792,328,3464,0.0865,0.078,0.0959,1.066,0.22768913207647734,0.422851,False,False,sufficient_sample,Sufficient sample
+furniture_decor,furniture_decor,6213,532,5681,0.0856,0.0789,0.0928,1.056,0.18681022883122259,0.37362,False,False,sufficient_sample,Sufficient sample
+furniture_living_room,furniture_living_room,409,35,374,0.0856,0.0622,0.1167,1.055,0.810604354809966,0.896839,False,False,sufficient_sample,Sufficient sample
+watches_gifts,watches_gifts,5470,468,5002,0.0856,0.0784,0.0933,1.055,0.22582716983981885,0.422851,False,False,sufficient_sample,Sufficient sample
+telephony,telephony,4076,348,3728,0.0854,0.0772,0.0944,1.052,0.32355547455166067,0.49485,False,False,sufficient_sample,Sufficient sample
+industry_commerce_and_business,industry_commerce_and_business,228,19,209,0.0833,0.054,0.1265,1.027,0.9992628466124388,1.0,False,False,sufficient_sample,Sufficient sample
+consoles_games,consoles_games,1014,83,931,0.0819,0.0665,0.1003,1.009,0.9778048112603889,1.0,False,False,sufficient_sample,Sufficient sample
+home_construction,home_construction,466,38,428,0.0815,0.06,0.1099,1.005,1.0,1.0,False,False,sufficient_sample,Sufficient sample
+garden_tools,garden_tools,3414,274,3140,0.0803,0.0716,0.0899,0.989,0.8754290990423135,0.948382,False,False,sufficient_sample,Sufficient sample
+art,art,191,15,176,0.0785,0.0482,0.1255,0.968,1.0,1.0,False,False,sufficient_sample,Sufficient sample
+sports_leisure,sports_leisure,7490,584,6906,0.078,0.0721,0.0843,0.961,0.30837007386986576,0.489356,False,False,sufficient_sample,Sufficient sample
+stationery,stationery,2247,175,2072,0.0779,0.0675,0.0897,0.96,0.5957904060891714,0.755637,False,False,sufficient_sample,Sufficient sample
+computers_accessories,computers_accessories,6500,503,5997,0.0774,0.0711,0.0841,0.954,0.2628049659104553,0.452866,False,False,sufficient_sample,Sufficient sample
+toys,toys,3778,284,3494,0.0752,0.0672,0.084,0.927,0.1813825505346744,0.37362,False,False,sufficient_sample,Sufficient sample
+perfumery,perfumery,3073,228,2845,0.0742,0.0655,0.084,0.915,0.16263869889948893,0.37362,False,False,sufficient_sample,Sufficient sample
+costruction_tools_garden,costruction_tools_garden,183,13,170,0.071,0.042,0.1177,0.876,0.7153512846472312,0.808658,False,False,sufficient_sample,Sufficient sample
+home_appliances_2,home_appliances_2,226,16,210,0.0708,0.044,0.1119,0.873,0.6546279949731091,0.775076,False,False,sufficient_sample,Sufficient sample
+housewares,housewares,5688,398,5290,0.07,0.0636,0.0769,0.863,0.001629826511695923,0.02405,True,False,sufficient_sample,Sufficient sample
+books_general_interest,books_general_interest,492,34,458,0.0691,0.0499,0.095,0.852,0.3702055198599996,0.55002,False,False,sufficient_sample,Sufficient sample
+cool_stuff,cool_stuff,3530,242,3288,0.0686,0.0607,0.0774,0.845,0.005867290385129652,0.04675,True,False,sufficient_sample,Sufficient sample
+computers,computers,176,12,164,0.0682,0.0394,0.1154,0.84,0.6232418870210551,0.771633,False,False,sufficient_sample,Sufficient sample
+drinks,drinks,284,19,265,0.0669,0.0432,0.1021,0.825,0.4411069871158668,0.588143,False,False,sufficient_sample,Sufficient sample
+home_appliances,home_appliances,747,50,697,0.0669,0.0511,0.0872,0.825,0.1742452168830077,0.37362,False,False,sufficient_sample,Sufficient sample
+fashion_bags_accessories,fashion_bags_accessories,1810,120,1690,0.0663,0.0557,0.0787,0.817,0.022097856637031187,0.114909,False,False,sufficient_sample,Sufficient sample
+fashion_shoes,fashion_shoes,233,15,218,0.0644,0.0394,0.1035,0.794,0.41378507494637695,0.581536,False,False,sufficient_sample,Sufficient sample
+food_drink,food_drink,218,14,204,0.0642,0.0386,0.1049,0.792,0.4289566759165495,0.586993,False,False,sufficient_sample,Sufficient sample
+pet_shop,pet_shop,1682,106,1576,0.063,0.0524,0.0757,0.777,0.006968053249172744,0.04675,True,False,sufficient_sample,Sufficient sample
+small_appliances,small_appliances,606,38,568,0.0627,0.046,0.0849,0.773,0.11156414659453946,0.37362,False,False,sufficient_sample,Sufficient sample
+signaling_and_security,signaling_and_security,138,8,130,0.058,0.0297,0.1102,0.715,0.40041044986167074,0.578371,False,False,sufficient_sample,Sufficient sample
+luggage_accessories,luggage_accessories,1008,55,953,0.0546,0.0422,0.0704,0.673,0.0023124672574926556,0.02405,True,False,sufficient_sample,Sufficient sample
+fixed_telephony,fixed_telephony,212,11,201,0.0519,0.0292,0.0905,0.64,0.15129221619423994,0.37362,False,False,sufficient_sample,Sufficient sample
+agro_industry_and_commerce,agro_industry_and_commerce,177,9,168,0.0508,0.027,0.0938,0.627,0.18060458709645422,0.37362,False,False,sufficient_sample,Sufficient sample
+market_place,market_place,268,13,255,0.0485,0.0286,0.0812,0.598,0.06483661532958661,0.259346,False,False,sufficient_sample,Sufficient sample
+fashion_male_clothing,fashion_male_clothing,106,5,101,0.0472,0.0203,0.1057,0.581,0.26997780465100124,0.452866,False,False,sufficient_sample,Sufficient sample
+kitchen_dining_laundry_garden_furniture,kitchen_dining_laundry_garden_furniture,239,11,228,0.046,0.0259,0.0805,0.567,0.06130860199039347,0.259346,False,False,sufficient_sample,Sufficient sample
+construction_tools_safety,construction_tools_safety,154,7,147,0.0455,0.0222,0.0908,0.56,0.140251208200672,0.37362,False,False,sufficient_sample,Sufficient sample
+air_conditioning,air_conditioning,245,10,235,0.0408,0.0223,0.0735,0.503,0.02804869216102723,0.132594,False,False,sufficient_sample,Sufficient sample
+costruction_tools_tools,costruction_tools_tools,97,6,91,0.0619,0.0287,0.1284,,,,False,False,insufficient_sample,Sample size n=97 < threshold 100; excluded from rankings.
+furniture_bedroom,furniture_bedroom,89,7,82,0.0787,0.0386,0.1536,,,,False,False,insufficient_sample,Sample size n=89 < threshold 100; excluded from rankings.
+tablets_printing_image,tablets_printing_image,77,5,72,0.0649,0.0281,0.1432,,,,False,False,insufficient_sample,Sample size n=77 < threshold 100; excluded from rankings.
+small_appliances_home_oven_and_coffee,small_appliances_home_oven_and_coffee,72,5,67,0.0694,0.03,0.1525,,,,False,False,insufficient_sample,Sample size n=72 < threshold 100; excluded from rankings.
+cine_photo,cine_photo,63,5,58,0.0794,0.0344,0.1727,,,,False,False,insufficient_sample,Sample size n=63 < threshold 100; excluded from rankings.
+dvds_blu_ray,dvds_blu_ray,56,4,52,0.0714,0.0281,0.1698,,,,False,False,insufficient_sample,Sample size n=56 < threshold 100; excluded from rankings.
+books_imported,books_imported,49,1,48,0.0204,0.0036,0.1069,,,,False,False,insufficient_sample,Sample size n=49 < threshold 100; excluded from rankings.
+party_supplies,party_supplies,38,1,37,0.0263,0.0047,0.1349,,,,False,False,insufficient_sample,Sample size n=38 < threshold 100; excluded from rankings.
+furniture_mattress_and_upholstery,furniture_mattress_and_upholstery,37,5,32,0.1351,0.0591,0.2798,,,,False,False,insufficient_sample,Sample size n=37 < threshold 100; excluded from rankings.
+music,music,37,3,34,0.0811,0.028,0.213,,,,False,False,insufficient_sample,Sample size n=37 < threshold 100; excluded from rankings.
+fashio_female_clothing,fashio_female_clothing,36,2,34,0.0556,0.0154,0.1814,,,,False,False,insufficient_sample,Sample size n=36 < threshold 100; excluded from rankings.
+flowers,flowers,29,1,28,0.0345,0.0061,0.1718,,,,False,False,insufficient_sample,Sample size n=29 < threshold 100; excluded from rankings.
+diapers_and_hygiene,diapers_and_hygiene,25,1,24,0.04,0.0071,0.1954,,,,False,False,insufficient_sample,Sample size n=25 < threshold 100; excluded from rankings.
+fashion_sport,fashion_sport,24,2,22,0.0833,0.0232,0.2585,,,,False,False,insufficient_sample,Sample size n=24 < threshold 100; excluded from rankings.
+arts_and_craftmanship,arts_and_craftmanship,22,2,20,0.0909,0.0253,0.2781,,,,False,False,insufficient_sample,Sample size n=22 < threshold 100; excluded from rankings.
+home_comfort_2,home_comfort_2,22,4,18,0.1818,0.0731,0.3852,,,,False,False,insufficient_sample,Sample size n=22 < threshold 100; excluded from rankings.
+portateis_cozinha_e_preparadores_de_alimentos,portateis_cozinha_e_preparadores_de_alimentos,13,1,12,0.0769,0.0137,0.3331,,,,False,False,insufficient_sample,Sample size n=13 < threshold 100; excluded from rankings.
+cds_dvds_musicals,cds_dvds_musicals,12,0,12,0.0,0.0,0.2425,,,,False,False,insufficient_sample,Sample size n=12 < threshold 100; excluded from rankings.
+la_cuisine,la_cuisine,12,0,12,0.0,0.0,0.2425,,,,False,False,insufficient_sample,Sample size n=12 < threshold 100; excluded from rankings.
+fashion_childrens_clothes,fashion_childrens_clothes,7,0,7,0.0,0.0,0.3543,,,,False,False,insufficient_sample,Sample size n=7 < threshold 100; excluded from rankings.
+pc_gamer,pc_gamer,6,0,6,0.0,0.0,0.3903,,,,False,False,insufficient_sample,Sample size n=6 < threshold 100; excluded from rankings.
+security_and_services,security_and_services,2,0,2,0.0,0.0,0.6576,,,,False,False,insufficient_sample,Sample size n=2 < threshold 100; excluded from rankings.

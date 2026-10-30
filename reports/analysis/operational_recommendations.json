@@ -1,0 +1,62 @@
+[
+  {
+    "rule_id": "REC_PROD_AUDIO",
+    "title": "Review Packaging & Dispatch Lead Times for Audio",
+    "domain": "Product Category Management",
+    "type": "data-observed",
+    "observed_evidence": "Audio exhibits a late-delivery rate of 13.1% (95% Wilson CI: [9.9%, 17.1%]), representing a 1.61x lift over the marketplace baseline of 8.1% (BH adjusted p = 0.0240). This elevated rate persisted consistently across multiple quarterly observation windows.",
+    "sample_size_comparison": "n = 344 orders in category compared to 96,470 total evaluated orders.",
+    "proposed_action": "Audit seller preparation cutoffs, parcel dimensions, and courier handling for Audio listings. Consider extending default promised dispatch SLAs by 24-48 hours during peak demand.",
+    "limitation_uncertainty": "Correlation does not establish that product category causes delayed delivery. Disproportionate fulfillment from specific sellers or fragile packaging challenges may be confounding factors."
+  },
+  {
+    "rule_id": "REC_PROD_ELECTRONICS",
+    "title": "Review Packaging & Dispatch Lead Times for Electronics",
+    "domain": "Product Category Management",
+    "type": "data-observed",
+    "observed_evidence": "Electronics exhibits a late-delivery rate of 9.8% (95% Wilson CI: [8.8%, 11.1%]), representing a 1.21x lift over the marketplace baseline of 8.1% (BH adjusted p = 0.0240). This elevated rate persisted consistently across multiple quarterly observation windows.",
+    "sample_size_comparison": "n = 2,507 orders in category compared to 96,470 total evaluated orders.",
+    "proposed_action": "Audit seller preparation cutoffs, parcel dimensions, and courier handling for Electronics listings. Consider extending default promised dispatch SLAs by 24-48 hours during peak demand.",
+    "limitation_uncertainty": "Correlation does not establish that product category causes delayed delivery. Disproportionate fulfillment from specific sellers or fragile packaging challenges may be confounding factors."
+  },
+  {
+    "rule_id": "REC_REG_HIGH_RISK_STATES",
+    "title": "Establish Dedicated Fulfillment Hubs for High-Delay Destination States",
+    "domain": "Regional Fulfillment",
+    "type": "data-observed",
+    "observed_evidence": "Severe destination delays are concentrated in northeastern and peripheral states: AL (23.9%, lift 2.95x), MA (19.7%, lift 2.424x), PI (16.0%, lift 1.968x), CE (15.3%, lift 1.889x). For example, state AL recorded a 23.9% delay rate (95% CI: [20.0%, 28.4%], adjusted p < 0.001) across n=397 orders.",
+    "sample_size_comparison": "Combined volume of thousands of interstate parcels reaching peripheral destinations.",
+    "proposed_action": "Review carrier contracts and regional sorting hub handoffs serving the Northeast region. Dynamically recalibrate estimated delivery date formulas for high-risk postal codes.",
+    "limitation_uncertainty": "Geographic distances and road infrastructure limitations in northern/northeastern Brazil inherently inflate transit times beyond platform operational control."
+  },
+  {
+    "rule_id": "REC_ROUTE_SP_RJ",
+    "title": "Optimize High-Volume SP -> RJ Interstate Transit Corridor",
+    "domain": "Interstate Route Logistics",
+    "type": "data-observed",
+    "observed_evidence": "The SP -> RJ corridor represents the highest volume interstate freight lane in the marketplace (n = 8,158 orders) and incurs a late-delivery rate of 15.5% (95% CI: [14.7%, 16.3%], lift: 1.91x vs baseline, adjusted p < 0.0001).",
+    "sample_size_comparison": "n = 8,158 orders in SP -> RJ lane vs marketplace benchmark.",
+    "proposed_action": "Partner with line-haul freight providers to schedule dedicated direct nightly transfers between S\u00e3o Paulo warehouses and Rio de Janeiro distribution centers, bypassing intermediate regional sortation bottlenecks.",
+    "limitation_uncertainty": "Local municipal distribution delays and security checkpoints in metropolitan Rio de Janeiro may affect final-mile delivery independently of trunk line performance."
+  },
+  {
+    "rule_id": "REC_SHIP_INTERSTATE_DIFFERENTIAL",
+    "title": "Differentiate Promised Delivery Windows for Cross-State Orders",
+    "domain": "Shipping & Logistics Proxies",
+    "type": "data-observed",
+    "observed_evidence": "Interstate orders suffer a late rate of 9.3% (n = 61,769, 95% CI: [9.0%, 9.5%]), compared to only 6.1% for local intrastate orders (n = 34,701, 95% CI: [5.8%, 6.3%]). Relative risk of delay for cross-state fulfillment is 1.14x (p < 0.0001).",
+    "sample_size_comparison": "61,769 cross-state orders vs 34,701 local orders.",
+    "proposed_action": "Incorporate seller-customer state match directly into order-time checkout promises. Encourage buyer selection of in-state merchants via localized search ranking or badges.",
+    "limitation_uncertainty": "The Olist dataset does not record carrier service level (e.g. Express vs Standard), so geographic state matching functions as an order-time proxy rather than a verified service tier."
+  },
+  {
+    "rule_id": "REC_MODEL_ALERT_TRIAGE_POLICY",
+    "title": "Implement Conservative Operational Alert Triage with False-Alarm Guardrails",
+    "domain": "Risk Scoring & Operations Policy",
+    "type": "model-derived",
+    "observed_evidence": "On held-out forward chronological test data, class imbalance (5.3% late prevalence) causes substantial false positive rates. Flagging the top 5% highest-risk orders achieves 5.6% precision (1.1x lift over random), meaning approximately 94% of flagged orders will still arrive on time.",
+    "sample_size_comparison": "Held-out test cohort of 19,294 chronological orders (summer 2018).",
+    "proposed_action": "Prohibit heavy-handed automated penalties (e.g. cancelling orders or fining sellers based on AI score). Instead, route flagged high-risk orders to a non-intrusive operational queue: automated seller dispatch reminders and prioritized package sortation at origin hubs.",
+    "limitation_uncertainty": "Predictive ML model remains strictly experimental. Model scores represent estimated relative risk rankings, never deterministic delay certainties. Actual carrier delays depend heavily on post-dispatch operational friction."
+  }
+]

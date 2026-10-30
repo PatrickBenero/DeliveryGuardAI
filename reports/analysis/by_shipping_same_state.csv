@@ -1,0 +1,3 @@
+group_key,display_name,n_orders,late_orders,on_time_orders,late_rate,ci_lower,ci_upper,relative_risk,p_value_raw,p_value_adjusted,is_statistically_significant,is_consistently_elevated,status,sample_note
+Interstate (Cross-State),Interstate (Cross-State),61769,5723,56046,0.0927,0.0904,0.095,1.142,1.876085650971977e-68,0.0,True,True,sufficient_sample,Sufficient sample
+Intrastate (Same State),Intrastate (Same State),34701,2103,32598,0.0606,0.0581,0.0632,0.747,1.876085650971977e-68,0.0,True,False,sufficient_sample,Sufficient sample

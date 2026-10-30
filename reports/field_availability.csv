@@ -1,0 +1,53 @@
+field,file,available_at_order_time,justification,role
+order_id,olist_orders_dataset.csv,yes,Unique identifier for the order,identifier
+customer_id,olist_orders_dataset.csv,yes,Key to customer dataset; known at order placement,identifier
+order_status,olist_orders_dataset.csv,uncertain,Order status changes over lifecycle. Filtering to 'delivered' defines historical training cohort,target-only
+order_purchase_timestamp,olist_orders_dataset.csv,yes,Exact timestamp when purchase was made; source of calendar/hour features,feature
+order_approved_at,olist_orders_dataset.csv,no,Payment approval may happen minutes to days after order placement,post-order-excluded
+order_delivered_carrier_date,olist_orders_dataset.csv,no,Carrier handover timestamp happens after order fulfillment,post-order-excluded
+order_delivered_customer_date,olist_orders_dataset.csv,no,Final delivery timestamp at customer location; outcome timestamp,target-only
+order_estimated_delivery_date,olist_orders_dataset.csv,yes,Promised delivery date communicated to customer at order placement,feature
+order_id,olist_order_items_dataset.csv,yes,Foreign key to orders,identifier
+order_item_id,olist_order_items_dataset.csv,yes,Sequential item number within order; item count aggregator,feature
+product_id,olist_order_items_dataset.csv,yes,Product purchased in the order,identifier
+seller_id,olist_order_items_dataset.csv,yes,Seller fulfilling the item,identifier
+shipping_limit_date,olist_order_items_dataset.csv,uncertain,Seller handover deadline assigned by marketplace,post-order-excluded
+price,olist_order_items_dataset.csv,yes,Item price known at purchase checkout,feature
+freight_value,olist_order_items_dataset.csv,yes,Freight cost charged at checkout,feature
+customer_id,olist_customers_dataset.csv,yes,Order-specific customer key,identifier
+customer_unique_id,olist_customers_dataset.csv,yes,Unique customer identifier,identifier
+customer_zip_code_prefix,olist_customers_dataset.csv,yes,Customer zip prefix known at checkout,feature
+customer_city,olist_customers_dataset.csv,yes,Customer city known at checkout,feature
+customer_state,olist_customers_dataset.csv,yes,Customer state known at checkout,feature
+seller_id,olist_sellers_dataset.csv,yes,Seller identifier assigned at order match,identifier
+seller_zip_code_prefix,olist_sellers_dataset.csv,yes,Seller zip prefix known in catalog,feature
+seller_city,olist_sellers_dataset.csv,yes,Seller origin city known in catalog,feature
+seller_state,olist_sellers_dataset.csv,yes,Seller origin state known in catalog,feature
+product_id,olist_products_dataset.csv,yes,Product identifier in catalog,identifier
+product_category_name,olist_products_dataset.csv,yes,Product category in catalog at checkout,feature
+product_name_lenght,olist_products_dataset.csv,yes,Product metadata in catalog,feature
+product_description_lenght,olist_products_dataset.csv,yes,Product metadata in catalog,feature
+product_photos_qty,olist_products_dataset.csv,yes,Product listing photos in catalog,feature
+product_weight_g,olist_products_dataset.csv,yes,Product physical weight known in catalog,feature
+product_length_cm,olist_products_dataset.csv,yes,Product physical dimension known in catalog,feature
+product_height_cm,olist_products_dataset.csv,yes,Product physical dimension known in catalog,feature
+product_width_cm,olist_products_dataset.csv,yes,Product physical dimension known in catalog,feature
+order_id,olist_order_payments_dataset.csv,yes,Foreign key to orders,identifier
+payment_sequential,olist_order_payments_dataset.csv,yes,Sequence of split payment at checkout,feature
+payment_type,olist_order_payments_dataset.csv,yes,"Payment method selected at checkout (credit card, boleto, etc.)",feature
+payment_installments,olist_order_payments_dataset.csv,yes,Selected installment count at checkout,feature
+payment_value,olist_order_payments_dataset.csv,yes,Total amount charged at checkout,feature
+review_id,olist_order_reviews_dataset.csv,no,Review written days/weeks after delivery,post-order-excluded
+order_id,olist_order_reviews_dataset.csv,no,Review written days/weeks after delivery,post-order-excluded
+review_score,olist_order_reviews_dataset.csv,no,Customer satisfaction rating submitted post-delivery,post-order-excluded
+review_comment_title,olist_order_reviews_dataset.csv,no,Review title post-delivery,post-order-excluded
+review_comment_message,olist_order_reviews_dataset.csv,no,Review comment body post-delivery,post-order-excluded
+review_creation_date,olist_order_reviews_dataset.csv,no,Review creation date post-delivery,post-order-excluded
+review_answer_timestamp,olist_order_reviews_dataset.csv,no,Review answer timestamp post-delivery,post-order-excluded
+geolocation_zip_code_prefix,olist_geolocation_dataset.csv,yes,Reference geolocation mapping table,feature
+geolocation_lat,olist_geolocation_dataset.csv,yes,Latitude coordinates for zip prefix,feature
+geolocation_lng,olist_geolocation_dataset.csv,yes,Longitude coordinates for zip prefix,feature
+geolocation_city,olist_geolocation_dataset.csv,yes,City name mapping,feature
+geolocation_state,olist_geolocation_dataset.csv,yes,State code mapping,feature
+product_category_name,product_category_name_translation.csv,yes,Portuguese category name lookup,identifier
+product_category_name_english,product_category_name_translation.csv,yes,English category translation lookup,feature
