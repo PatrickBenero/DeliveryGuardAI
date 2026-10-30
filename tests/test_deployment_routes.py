@@ -75,6 +75,17 @@ def test_favicon_returns_204(client):
     assert res.status_code == 204
 
 
+def test_middleware_restores_path_from_x_matched_path(client):
+    # Simulates Vercel rewriting request destination to /api/index with X-Matched-Path header
+    res = client.get("/api/index", headers={"X-Matched-Path": "/api/health"})
+    assert res.status_code == 200
+    assert res.get_json()["status"] == "ok"
+
+    res_cat = client.get("/api/index", headers={"X-Matched-Path": "/api/analytics/by-category?min_n=50"})
+    assert res_cat.status_code == 200
+    assert "categories" in res_cat.get_json()
+
+
 def test_invalid_routes_return_404(client):
     res = client.get("/non_existent_page_12345")
     assert res.status_code == 404

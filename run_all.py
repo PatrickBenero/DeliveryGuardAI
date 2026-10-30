@@ -540,8 +540,22 @@ class VercelPathMiddleware:
         self.wsgi_app = wsgi_app
 
     def __call__(self, environ, start_response):
+        # 1. Recover original request path and query string from Vercel edge proxy headers if present
+        matched = (
+            environ.get("HTTP_X_MATCHED_PATH")
+            or environ.get("HTTP_X_VERCEL_MATCHED_PATH")
+            or environ.get("HTTP_X_FORWARDED_URI")
+        )
+        if matched:
+            parts = matched.split("?", 1)
+            raw_path = parts[0]
+            if len(parts) > 1 and not environ.get("QUERY_STRING"):
+                environ["QUERY_STRING"] = parts[1]
+            if raw_path not in ("/api/index", "/api/index.py"):
+                environ["PATH_INFO"] = raw_path
+
+        # 2. If PATH_INFO is a Vercel serverless function prefix, normalize to root or subpath
         path = environ.get("PATH_INFO", "")
-        # If Vercel rewrote request to /api/index.py or /api/index, normalize back to root or sub-path
         for prefix in ("/api/index.py", "/api/index"):
             if path == prefix:
                 environ["PATH_INFO"] = "/"
@@ -549,6 +563,7 @@ class VercelPathMiddleware:
             elif path.startswith(prefix + "/"):
                 environ["PATH_INFO"] = path[len(prefix):]
                 break
+
         return self.wsgi_app(environ, start_response)
 
 
@@ -704,9 +719,6 @@ def create_app(bundle=None):
 
     @app.get("/")
     def home():
-        if request.args.get("debug_env"):
-            clean_env = {k: str(v) for k, v in request.environ.items() if "SECRET" not in k and "KEY" not in k and not k.startswith("werkzeug")}
-            return jsonify(clean_env)
         template_path = ROOT / "templates" / "index.html"
         if template_path.exists():
             return render_template("index.html")
